@@ -1,1506 +1,868 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>M-Vita Services | Indian Financial Market & Insurance Insights (Aug 24–28, 2026)</title>
-  <!-- Google Fonts & Chart.js CDN -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <style>
-    :root {
-      --primary: #005A9C;
-      --primary-dark: #003F6E;
-      --primary-light: #EBF4FA;
-      --secondary: #00A651;
-      --secondary-dark: #008742;
-      --secondary-light: #E8F7EE;
-      --accent-gold: #D97706;
-      --accent-gold-light: #FEF3C7;
-      --accent-red: #D9383A;
-      --accent-red-light: #FDF2F2;
-      --text-main: #1E293B;
-      --text-muted: #64748B;
-      --bg-light: #F8FAFC;
-      --white: #FFFFFF;
-      --border: #E2E8F0;
-      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
-      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
-      --shadow-lg: 0 10px 25px -5px rgba(0,90,156,0.12);
-      --radius: 12px;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M-Vita Services | Weekly Market & Protection Guide</title>
+    <!-- Chart.js CDN for Interactive Visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #003366;
+            --accent: #0056b3;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #f39c12;
+            --light-bg: #f8fafc;
+            --card-border: #e2e8f0;
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #2d3748;
+            background-color: #f1f5f9;
+        }
 
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-light);
-      color: var(--text-main);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
+        .top-bar {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9em;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .top-bar-contact a { color: #e2e8f0; text-decoration: none; font-weight: 500; }
 
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+        /* Language Toggle Switch */
+        .lang-toggle {
+            display: flex;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #ffffff;
+        }
+        .lang-btn {
+            background: transparent;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn.active {
+            background: white;
+            color: var(--primary);
+        }
 
-    /* Top Utility Bar */
-    .top-bar {
-      background: var(--primary-dark);
-      color: #CBD5E1;
-      font-size: 13px;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    .top-bar-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .top-bar a {
-      color: #93C5FD;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .top-bar a:hover {
-      color: var(--white);
-    }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
 
-    /* Header */
-    header {
-      background: var(--white);
-      box-shadow: var(--shadow-sm);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 1px solid var(--border);
-    }
-    .header-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 0;
-    }
-    .logo-area {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-    }
-    .logo-badge {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-      color: var(--white);
-      width: 46px;
-      height: 46px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 20px;
-      letter-spacing: -0.5px;
-      box-shadow: 0 4px 10px rgba(0,90,156,0.25);
-    }
-    .brand-text h1 {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.1;
-    }
-    .brand-text span {
-      font-size: 12px;
-      color: var(--secondary-dark);
-      font-weight: 600;
-      display: block;
-      letter-spacing: 0.5px;
-    }
-    .header-cta {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      font-size: 14px;
-      font-weight: 600;
-      border-radius: 8px;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      border: none;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: var(--white);
-    }
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(0,90,156,0.25);
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--primary);
-      border: 1px solid var(--primary);
-    }
-    .btn-outline:hover {
-      background: var(--primary-light);
-    }
-    .btn-whatsapp {
-      background: #25D366;
-      color: var(--white);
-    }
-    .btn-whatsapp:hover {
-      background: #1EBE5D;
-    }
+        /* Header & Logo */
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .brand-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo-placeholder {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            background: #e2e8f0;
+            border: 2px dashed #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #475569;
+            font-weight: 600;
+        }
+        .brand-text h1 { margin: 0; color: var(--primary); font-size: 1.85rem; }
+        .brand-text p { margin: 2px 0 0; font-size: 0.85rem; color: #64748b; letter-spacing: 0.5px; }
 
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(180deg, var(--white) 0%, var(--bg-light) 100%);
-      padding: 35px 0 25px;
-      border-bottom: 1px solid var(--border);
-    }
-    .badge-report {
-      display: inline-block;
-      background: var(--primary-light);
-      color: var(--primary);
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-    .hero h2 {
-      font-size: 30px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-    .hero p {
-      font-size: 15px;
-      color: var(--text-muted);
-      max-width: 860px;
-    }
+        .actions { display: flex; gap: 12px; }
+        .btn {
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            color: white;
+            font-size: 0.9em;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-whatsapp { background: #25D366; }
+        .btn-primary { background: var(--accent); }
+        .btn-light { background: #ffffff; color: var(--primary); }
 
-    /* Market Metrics Grid */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-      margin-top: 25px;
-    }
-    .metric-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s, box-shadow 0.2s;
-      position: relative;
-      overflow: hidden;
-    }
-    .metric-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
-    .metric-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--primary);
-    }
-    .metric-card.positive::before { background: var(--secondary); }
-    .metric-card.alert::before { background: var(--accent-red); }
-    .metric-card.gold::before { background: var(--accent-gold); }
-    .metric-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .metric-value {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin: 6px 0 4px;
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .metric-badge {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-    .metric-badge.up {
-      background: var(--secondary-light);
-      color: var(--secondary-dark);
-    }
-    .metric-badge.down {
-      background: var(--accent-red-light);
-      color: var(--accent-red);
-    }
-    .metric-badge.neutral {
-      background: var(--accent-gold-light);
-      color: var(--accent-gold);
-    }
-    .metric-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.3;
-    }
+        h2 {
+            color: var(--primary);
+            border-left: 5px solid var(--accent);
+            padding-left: 12px;
+            margin-top: 36px;
+            margin-bottom: 12px;
+            font-size: 1.45rem;
+        }
 
-    /* Layman Explanation Callout Box */
-    .explainer-box {
-      background: #F0F7FF;
-      border-left: 4px solid var(--primary);
-      border-radius: 0 8px 8px 0;
-      padding: 12px 16px;
-      margin: 20px 0;
-      font-size: 13.5px;
-      color: var(--primary-dark);
-    }
-    .explainer-box strong {
-      color: var(--primary-dark);
-    }
+        p.lead-subtext {
+            color: #475569;
+            font-size: 1.05rem;
+            margin-top: -5px;
+            margin-bottom: 20px;
+        }
 
-    /* Main Section Layout */
-    .section {
-      padding: 35px 0;
-    }
-    .section-title {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .section-title::before {
-      content: "";
-      width: 6px;
-      height: 22px;
-      background: var(--secondary);
-      border-radius: 3px;
-      display: inline-block;
-    }
-    .section-intro {
-      font-size: 14.5px;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-      max-width: 900px;
-    }
+        /* Key Metrics Cards */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .card {
+            border: 1px solid var(--card-border);
+            padding: 18px;
+            border-radius: 10px;
+            background: #ffffff;
+            border-top: 4px solid var(--accent);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .card.red { border-top-color: var(--danger); }
+        .card.green { border-top-color: var(--success); }
+        .card.gold { border-top-color: var(--warning); }
+        .card h3 {
+            margin: 0 0 8px 0;
+            font-size: 0.8rem;
+            color: #64748b;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+        }
+        .card .value { font-size: 1.55rem; font-weight: 700; color: #1e293b; margin: 4px 0; }
+        .card .badge {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .badge.down { color: var(--danger); background: #fee2e2; }
+        .badge.up { color: var(--success); background: #dcfce7; }
+        .card p.desc { margin: 8px 0 0; font-size: 0.82rem; color: #64748b; }
 
-    /* Chart Container Card */
-    .chart-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 25px;
-    }
-    .chart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-bottom: 20px;
-    }
-    .chart-tabs {
-      display: flex;
-      gap: 8px;
-      background: var(--bg-light);
-      padding: 4px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-    .chart-tab-btn {
-      background: transparent;
-      border: none;
-      padding: 6px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: 6px;
-      cursor: pointer;
-      color: var(--text-muted);
-      transition: all 0.2s;
-    }
-    .chart-tab-btn.active {
-      background: var(--primary);
-      color: var(--white);
-      box-shadow: var(--shadow-sm);
-    }
-    .chart-container {
-      position: relative;
-      width: 100%;
-      height: 320px;
-      max-height: 400px;
-    }
+        /* Chart Section */
+        .chart-box {
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        @media (max-width: 768px) {
+            .chart-grid { grid-template-columns: 1fr; }
+        }
 
-    /* Interactive Timeline / Macro Drivers */
-    .drivers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
-    .driver-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .driver-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-    .driver-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      background: var(--primary-light);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      margin-bottom: 12px;
-      font-weight: 800;
-    }
-    .driver-card h4 {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-    }
-    .driver-card p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+        }
+        th, td { padding: 12px 16px; text-align: left; font-size: 0.92rem; }
+        th { background: #f8fafc; color: var(--primary); font-weight: 600; border-bottom: 2px solid var(--card-border); }
+        td { border-bottom: 1px solid #f1f5f9; }
+        tr:last-child td { border-bottom: none; }
 
-    /* Interactive Sector Table */
-    .sector-table-wrap {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow-x: auto;
-      box-shadow: var(--shadow-sm);
-    }
-    .table-filter-bar {
-      padding: 16px 20px;
-      background: #FAFCFE;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .filter-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .pill-btn {
-      padding: 6px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: var(--white);
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .pill-btn.active {
-      background: var(--primary);
-      color: var(--white);
-      border-color: var(--primary);
-    }
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      min-width: 650px;
-    }
-    table.data-table th {
-      background: #F1F5F9;
-      color: var(--primary-dark);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    table.data-table td {
-      padding: 14px 18px;
-      font-size: 13.5px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text-main);
-    }
-    table.data-table tr:hover td {
-      background-color: #F8FAFC;
-    }
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-    .tag-positive {
-      background: var(--secondary-light);
-      color: var(--secondary-dark);
-    }
-    .tag-resilient {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-    .tag-negative {
-      background: var(--accent-red-light);
-      color: var(--accent-red);
-    }
+        /* Links & Callouts */
+        .action-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1.05rem;
+            transition: color 0.2s;
+        }
+        .action-link:hover { color: var(--primary); text-decoration: underline; }
 
-    /* Health Insurance Section Styling */
-    .insurance-card {
-      background: linear-gradient(135deg, #FFFFFF 0%, #F0FDF4 100%);
-      border: 1px solid #BBF7D0;
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 30px;
-    }
-    .insurance-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    .insurance-icon-badge {
-      width: 48px;
-      height: 48px;
-      background: var(--secondary);
-      color: var(--white);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-    .insurance-news-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-      margin-top: 20px;
-    }
-    .news-box {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-    .news-box h4 {
-      color: var(--primary-dark);
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .news-box p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
+        .info-card {
+            background: #eff6ff;
+            border-left: 4px solid var(--accent);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
 
-    /* Insurance Coverage Estimator Widget */
-    .health-calc-box {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      margin-top: 20px;
-    }
-    .health-calc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    @media (max-width: 768px) {
-      .health-calc-grid { grid-template-columns: 1fr; }
-    }
+        /* CTA Section */
+        .cta-box {
+            background: linear-gradient(135deg, var(--primary) 0%, #004080 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 50px 0 20px 0;
+            box-shadow: 0 10px 25px rgba(0, 51, 102, 0.2);
+        }
+        .cta-box h2 {
+            color: white;
+            border-left: none;
+            padding-left: 0;
+            margin-top: 0;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        .cta-box p {
+            font-size: 1.1rem;
+            color: #e2e8f0;
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
 
-    /* Fixed Income Shield Banner */
-    .shield-banner {
-      background: linear-gradient(135deg, #003F6E 0%, #005A9C 50%, #008742 100%);
-      color: var(--white);
-      border-radius: var(--radius);
-      padding: 30px;
-      margin: 30px 0;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-      overflow: hidden;
-    }
-    .shield-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-      margin-top: 20px;
-    }
-    .shield-stat {
-      background: rgba(255,255,255,0.12);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 10px;
-      padding: 18px;
-    }
-    .shield-stat-title {
-      font-size: 12px;
-      color: #E2E8F0;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .shield-stat-value {
-      font-size: 24px;
-      font-weight: 800;
-      color: #FFFFFF;
-      margin: 6px 0;
-    }
-    .shield-stat-desc {
-      font-size: 12.5px;
-      color: #CBD5E1;
-    }
+        /* Interactive Calculators */
+        .calc-container {
+            background: #f8fafc;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 24px;
+            margin: 20px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        @media (max-width: 768px) {
+            .calc-container { grid-template-columns: 1fr; }
+        }
+        .calc-inputs label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #475569;
+            margin-top: 12px;
+            margin-bottom: 4px;
+        }
+        .calc-inputs input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+        }
+        .calc-result {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+        .calc-result h4 { margin: 0 0 10px 0; color: #64748b; font-size: 0.95rem; font-weight: 600; }
+        .calc-result .big-number { font-size: 2rem; font-weight: 700; color: var(--accent); margin-bottom: 5px; }
 
-    /* SIP Calculator Widget */
-    .calculator-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-      margin-top: 20px;
-    }
-    .calc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 25px;
-    }
-    @media (max-width: 768px) {
-      .calc-grid { grid-template-columns: 1fr; }
-    }
-    .calc-control {
-      margin-bottom: 18px;
-    }
-    .calc-control label {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 600;
-      font-size: 13.5px;
-      margin-bottom: 6px;
-    }
-    .calc-slider {
-      width: 100%;
-      height: 6px;
-      border-radius: 3px;
-      background: #E2E8F0;
-      outline: none;
-      -webkit-appearance: none;
-    }
-    .calc-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--primary);
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,90,156,0.3);
-    }
-    .calc-result-box {
-      background: var(--primary-light);
-      border: 1px solid #C7DFF0;
-      border-radius: 10px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .calc-result-item {
-      margin-bottom: 10px;
-    }
-    .calc-result-item span {
-      display: block;
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
-      text-transform: uppercase;
-    }
-    .calc-result-item strong {
-      font-size: 22px;
-      color: var(--primary-dark);
-      font-weight: 800;
-    }
+        /* Actionable list */
+        .action-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 15px;
+        }
+        .action-list li {
+            position: relative;
+            padding-left: 32px;
+            margin-bottom: 14px;
+            font-size: 0.96rem;
+        }
+        .action-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 22px;
+            height: 22px;
+            background: #e0f2fe;
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
 
-    /* Action Checklist */
-    .checklist-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-    }
-    .check-item {
-      display: flex;
-      gap: 14px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .check-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-    .check-icon {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--secondary-light);
-      color: var(--secondary-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      flex-shrink: 0;
-      font-size: 13px;
-    }
-    .check-content h4 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 3px;
-    }
-    .check-content p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-
-    /* Contact Banner */
-    .cta-banner {
-      background: var(--white);
-      border: 2px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 28px;
-      text-align: center;
-      margin: 35px 0;
-      box-shadow: var(--shadow-md);
-    }
-    .cta-banner h3 {
-      font-size: 22px;
-      color: var(--primary-dark);
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-    .cta-banner p {
-      color: var(--text-muted);
-      max-width: 620px;
-      margin: 0 auto 18px;
-      font-size: 14.5px;
-    }
-    .cta-actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* Footer & Disclaimers */
-    footer {
-      background: #0F172A;
-      color: #94A3B8;
-      padding: 35px 0 25px;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-    .footer-distributor {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 20px;
-      color: #E2E8F0;
-    }
-    .footer-distributor strong {
-      color: #60A5FA;
-    }
-    .footer-disclaimer {
-      border-top: 1px solid #334155;
-      padding-top: 16px;
-      margin-top: 16px;
-      font-size: 12px;
-      color: #64748B;
-    }
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-      font-size: 12px;
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .hero h2 { font-size: 22px; }
-      .header-nav { flex-direction: column; align-items: flex-start; gap: 12px; }
-      .header-cta { width: 100%; justify-content: space-between; }
-    }
-  </style>
+        .footer {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 0.82rem;
+            color: #64748b;
+        }
+    </style>
 </head>
 <body>
 
-  <!-- Chosen Palette: Corporate Trust Blue & Emerald Growth (M-Vita Services Signature Theme) -->
-  <!-- Application Structure Plan: Layman-accessible financial report structure designed for easy reading. 
-       1. Top Utility Header: Distributor credentials (ARN-18927) & direct phone/email contact.
-       2. Snapshot Dashboard: Price cards for Sensex, Nifty, Safe Bond Yields, and Crude Oil.
-       3. Layman Explainer Box: Plain English definitions for financial concepts (Yield, SIP, WoW, IRDAI).
-       4. Visual Chart Switcher: Switch between Stock Market Returns, Safe Interest Rates, and Market Drivers.
-       5. Segment Table with Filter Pills: Easy comparison across Equities, Debt, and Macro Indicators.
-       6. Fixed Income Strategy Shield: How to lock in 6.91% high interest rates in short term debt funds.
-       7. Medical & Health Insurance Section: Importance of health cover, IRDAI reforms, and Interactive Coverage Estimator.
-       8. SIP & Strategy Goal Matcher: Interactive tool to project wealth growth based on risk goals.
-       9. Actionable Checklist & CTA Contact Card: Clear steps for August 2026 investors. -->
-  <!-- Visualization & Content Choices: 
-  - Chart.js Canvas: Toggleable views for Equity WoW performance, 10Y G-Sec Yield trajectory, and Macro Market Factors.
-  - Interactive Table: Filterable list of equity benchmarks, fixed income instruments, commodities, and currency.
-  - Interactive Health Insurance Calculator: Computes recommended health insurance policy size based on family age and city tier.
-  - Interactive Debt & Equity Calculator: Projects returns and recommends fund categories in plain terms.
-  - NO SVG graphics or Mermaid JS used; pure CSS, Canvas, and standard HTML markup. -->
-  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
-
-  <!-- Top Utility Bar -->
-  <div class="top-bar">
-    <div class="container top-bar-content">
-      <div>
-        <span><strong>AMFI Registered Mutual Fund Distributor</strong> | ARN: <strong>ARN-18927</strong></span>
-      </div>
-      <div>
-        <span>📞 <a href="tel:+919152049967">+91 91520 49967</a> | ✉️ <a href="mailto:mvitaservices@gmail.com">mvitaservices@gmail.com</a></span>
-      </div>
+    <!-- Top contact ribbon & Language Toggle -->
+    <div class="top-bar">
+        <div class="top-bar-contact">
+            <span id="amfi-text">AMFI Registered Mutual Fund Distributor | ARN: <strong>ARN-18927</strong></span><br>
+            <span>📞 +91 91520 49967 | ✉️ <a href="mailto:mvitaservices@gmail.com">mvitaservices@gmail.com</a></span>
+        </div>
+        <div class="lang-toggle">
+            <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+            <button class="lang-btn" id="btn-mr" onclick="setLang('mr')">मराठी</button>
+        </div>
     </div>
-  </div>
 
-  <!-- Header -->
-  <header>
-    <div class="container header-nav">
-      <a href="https://www.m-vitaservices.in/" class="logo-area">
-        <img src="M-Vita Logo Final.jpg" alt="M-Vita Services Logo" style="height: 48px; width: auto; border-radius: 8px;">
-        <div class="brand-text">
-          <h1>M-VITA SERVICES</h1>
-          <span>MUTUAL FUNDS • HEALTH INSURANCE • PENSION • BONDS</span>
-        </div>
-      </a>
-      <div class="header-cta">
-        <a href="https://wa.me/919152049967?text=Hello%20M-Vita%20Services,%20I%20would%20like%20to%20consult%20regarding%20my%20mutual%20fund%20portfolio%20and%20health%20insurance." target="_blank" class="btn btn-whatsapp">
-          💬 WhatsApp Us
-        </a>
-        <a href="tel:+919152049967" class="btn btn-primary">
-          Call Shriram Samudra
-        </a>
-      </div>
-    </div>
-  </header>
+    <!-- ======================= ENGLISH CONTENT ======================= -->
+    <div class="container" id="content-en">
+        <header class="header-main">
+            <div class="brand-wrapper">
+                <div class="logo-placeholder">
+                    <img src="M-Vita Logo Final.jpg" alt="Logo" style="max-width:100%; max-height:100%; display:none;" onerror="this.style.display='none';">
+                    <span>COMPANY LOGO</span>
+                </div>
+                <div class="brand-text">
+                    <h1>M-VITA SERVICES</h1>
+                    <p>MUTUAL FUNDS • TERM INSURANCE • HEALTH PROTECTION • PENSIONS</p>
+                </div>
+            </div>
+            <div class="actions">
+                <a href="https://wa.me/919152049967" class="btn btn-whatsapp" target="_blank">💬 WhatsApp Us</a>
+                <a href="tel:9152049967" class="btn btn-primary">Call Shriram Samudra</a>
+            </div>
+        </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <span class="badge-report">Weekly Market & Protection Brief</span>
-      <h2>Indian Markets & Health Protection Updates</h2>
-      <p>An easy-to-understand breakdown of stock market movements, high-yielding safe bonds, and essential health insurance updates for the week of <strong>August 24–28, 2026</strong>.</p>
-      
-      <!-- Market Metrics Grid (4 Cards) -->
-      <div class="metrics-grid">
-        <div class="metric-card alert">
-          <div class="metric-label">
-            <span>BSE SENSEX</span>
-            <span>📉 Equity</span>
-          </div>
-          <div class="metric-value">
-            77,264.51
-            <span class="metric-badge down">-0.36%</span>
-          </div>
-          <div class="metric-sub">Down 279 pts this week | Friday bounced back +330 pts</div>
-        </div>
+        <p style="color: var(--accent); font-weight: bold; font-size: 0.85em; letter-spacing: 1px; text-transform: uppercase;">Weekly Investor Digest</p>
+        <h2>Market Snapshot (August 30 – September 4, 2026)</h2>
+        <p class="lead-subtext">A straightforward overview of Indian stock markets, safe income yields, commodities, and smart protection solutions.</p>
 
-        <div class="metric-card alert">
-          <div class="metric-label">
-            <span>NSE NIFTY 50</span>
-            <span>📉 Equity</span>
-          </div>
-          <div class="metric-value">
-            24,175.65
-            <span class="metric-badge down">-0.31%</span>
-          </div>
-          <div class="metric-sub">Down 75 pts this week | Bounced back +85 pts on Friday</div>
-        </div>
-
-        <div class="metric-card positive">
-          <div class="metric-label">
-            <span>GOVT BOND INTEREST</span>
-            <span>🏛️ Safe Yield</span>
-          </div>
-          <div class="metric-value">
-            6.91%
-            <span class="metric-badge neutral">2-Mo High</span>
-          </div>
-          <div class="metric-sub">10-Year Govt Rate | Great time for fixed income returns</div>
+        <!-- KPI Cards -->
+        <div class="grid-cards">
+            <div class="card red">
+                <h3>BSE Sensex <span>📉 Equity</span></h3>
+                <div class="value">76,515.43</div>
+                <span class="badge down">-0.97% (-749 pts)</span>
+                <p class="desc">Pressure across top blue-chip companies.</p>
+            </div>
+            <div class="card red">
+                <h3>NSE Nifty 50 <span>📉 Equity</span></h3>
+                <div class="value">23,897.70</div>
+                <span class="badge down">-1.15% (-278 pts)</span>
+                <p class="desc">Key benchmark consolidated this week.</p>
+            </div>
+            <div class="card green">
+                <h3>10-Yr Govt Bond <span>🏛️ Safe Yield</span></h3>
+                <div class="value">6.97%</div>
+                <span class="badge up">Yield Rising</span>
+                <p class="desc">Lucrative window to lock in high debt returns.</p>
+            </div>
+            <div class="card gold">
+                <h3>Brent Crude <span>🛢️ Fuel</span></h3>
+                <div class="value">$95.90 - $96.30</div>
+                <span class="badge down">Sharp Spike</span>
+                <p class="desc">Escalating global tensions elevated fuel prices.</p>
+            </div>
+            <div class="card gold">
+                <h3>Gold & Silver <span>🪙 Metals</span></h3>
+                <div class="value">₹1,55,360</div>
+                <span class="badge up">Gold / 10g</span>
+                <p class="desc">Silver steady at ₹2,55,100 / kg.</p>
+            </div>
         </div>
 
-        <div class="metric-card positive">
-          <div class="metric-label">
-            <span>BRENT CRUDE OIL</span>
-            <span>🛢️ Fuel</span>
-          </div>
-          <div class="metric-value">
-            $87 – $88
-            <span class="metric-badge up">-6.00%</span>
-          </div>
-          <div class="metric-sub">Lower petrol/diesel cost risk for India as peace talks progress</div>
-        </div>
-      </div>
-
-      <!-- Quick Layman Jargon Explainer Callout -->
-      <div class="explainer-box">
-        💡 <strong>Simple Terms Guide:</strong> 
-        <strong>WoW</strong> = Weekly Change; 
-        <strong>Govt Bond Yield (6.91%)</strong> = Guaranteed interest rate offered by the Govt of India (higher yield = better returns for debt fund investors); 
-        <strong>SIP</strong> = Regular monthly saving plan in Mutual Funds.
-      </div>
-    </div>
-  </section>
-
-  <!-- Main Content Container -->
-  <div class="container">
-
-    <!-- Chart Section -->
-    <section class="section">
-      <h3 class="section-title">Visual Weekly Highlights</h3>
-      <p class="section-intro">Explore how different asset classes performed this week. Select a tab below to compare stock market benchmark returns, government bond rates, or key market drivers.</p>
-
-      <div class="chart-card">
-        <div class="chart-header">
-          <div>
-            <h4 style="font-size: 17px; color: var(--primary-dark); font-weight: 800;">Asset Class Trajectory (Aug 24 – 28, 2026)</h4>
-            <p style="font-size: 13px; color: var(--text-muted);">Click buttons to switch charts in simple terms</p>
-          </div>
-          <div class="chart-tabs">
-            <button class="chart-tab-btn active" id="tab-equity" onclick="updateChart('equity')">📈 Equity WoW Performance</button>
-            <button class="chart-tab-btn" id="tab-yield" onclick="updateChart('yield')">🏛️ Govt Bond Yield (6.91%)</button>
-            <button class="chart-tab-btn" id="tab-macro" onclick="updateChart('macro')">🌍 Key Market Drivers</button>
-          </div>
+        <!-- Interactive Line Charts Section -->
+        <h2>Interactive Trends for the Week</h2>
+        <div class="chart-grid">
+            <div class="chart-box">
+                <h4 style="margin: 0 0 10px 0; color: var(--primary);">Stock Market Indexes (Nifty 50 vs Sensex / 3)</h4>
+                <canvas id="indexChart-en" height="200"></canvas>
+            </div>
+            <div class="chart-box">
+                <h4 style="margin: 0 0 10px 0; color: var(--primary);">Commodities (Brent Crude & Gold / 1000)</h4>
+                <canvas id="commodityChart-en" height="200"></canvas>
+            </div>
         </div>
 
-        <!-- Dynamic Canvas Wrapper -->
-        <div class="chart-container">
-          <canvas id="marketChart"></canvas>
+        <!-- Plain English Explanation -->
+        <h2>What Drove the Markets This Week?</h2>
+        <div class="info-card">
+            <p><strong>1. Rising Global Oil Prices:</strong> Fresh political conflict in the Middle East sparked worries about oil supply, driving Brent crude toward $96/barrel. Because India imports a major portion of its oil, rising crude costs usually exert mild pressure on corporate margins.</p>
+            <p><strong>2. Firm Rupee with Foreign Participation:</strong> While benchmark stock indices saw mild profit booking, the Indian Rupee stood strong around ₹94.46 against the US Dollar, helped by selective foreign institutional fund inflows into Indian businesses.</p>
+            <p><strong>3. Attractive Bond Yields:</strong> The 10-year Government bond interest rate climbed to <strong>6.97%</strong>. For conservative investors, this makes fixed-income mutual funds (like Short Duration and Corporate Bond funds) attractive to lock in steady, low-risk income without equity volatility.</p>
         </div>
-      </div>
-    </section>
 
-    <!-- Key Drivers Section -->
-    <section class="section" style="padding-top: 0;">
-      <h3 class="section-title">What Drove the Markets This Week?</h3>
-      <p class="section-intro">Key market stories shaped your investments this week. Here is what happened in plain, simple terms:</p>
-      
-      <div class="drivers-grid">
+        <!-- Mutual Fund Category Performance -->
+        <h2>Mutual Fund Categories: How Did They Perform?</h2>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fund Category</th>
+                        <th>Weekly Behavior</th>
+                        <th>3-Yr Past Performance</th>
+                        <th>5-Yr Past Performance</th>
+                        <th>Who Should Invest?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Large Cap Funds</strong></td>
+                        <td><span style="color: var(--danger); font-weight:600;">-1.05%</span></td>
+                        <td>14% - 16%</td>
+                        <td>13% - 15%</td>
+                        <td>First-time investors seeking stable wealth creation in top 100 leaders.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Flexi Cap Funds</strong></td>
+                        <td><span style="color: var(--danger); font-weight:600;">-0.65%</span></td>
+                        <td>16% - 19%</td>
+                        <td>15% - 18%</td>
+                        <td>All-weather investors who trust fund managers to shift dynamically between big & small firms.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Multi Cap Funds</strong></td>
+                        <td><span style="color: var(--danger); font-weight:600;">-0.45%</span></td>
+                        <td>18% - 21%</td>
+                        <td>16% - 19%</td>
+                        <td>Investors wanting mandatory, balanced exposure across Large (25%), Mid (25%), and Small caps (25%).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mid Cap Funds</strong></td>
+                        <td><span style="color: var(--danger); font-weight:600;">-0.25%</span></td>
+                        <td>22% - 26%</td>
+                        <td>20% - 24%</td>
+                        <td>Investors with a 5+ year horizon seeking high growth through established challengers.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Small Cap Funds</strong></td>
+                        <td><span style="color: var(--success); font-weight:600;">+0.22%</span></td>
+                        <td>26% - 30%</td>
+                        <td>22% - 28%</td>
+                        <td>Aggressive long-term investors able to ignore sharp temporary drawdowns.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Aggressive Hybrid Funds</strong></td>
+                        <td><span style="color: var(--danger); font-weight:600;">-0.40%</span></td>
+                        <td>14% - 17%</td>
+                        <td>12% - 15%</td>
+                        <td>Balanced investors (~70% equity + ~30% safe debt) who want cushioning when stocks dip.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conservative Hybrid Funds</strong></td>
+                        <td><span style="color: var(--success); font-weight:600;">+0.12%</span></td>
+                        <td>8% - 10%</td>
+                        <td>8% - 9%</td>
+                        <td>Cautious investors prioritizing capital safety (~75% debt) with a small equity booster.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
         
-        <div class="driver-card">
-          <div class="driver-icon">💻</div>
-          <h4>1. Friday IT Stocks Comeback</h4>
-          <p>After falling earlier in the week due to US rate cut uncertainties, Indian stock markets recovered sharply on Friday. Major Indian IT companies like <strong>TCS, Infosys, Tech Mahindra, and HCLTech</strong> led the recovery.</p>
+        <div style="text-align: right; margin-top: 15px; margin-bottom: 30px;">
+            <a href="https://www.m-vitaservices.in/riskcalc.html" target="_blank" class="action-link">➔ Check your Risk Appetite Profile</a>
         </div>
 
-        <div class="driver-card">
-          <div class="driver-icon">🏛️</div>
-          <h4>2. High Returns in Safe Bonds</h4>
-          <p>The 10-year Indian Government Bond interest rate rose to <strong>6.91%</strong> (a 2-month high). This happened because the RBI is keeping interest rates steady to control inflation. This is great news for investors putting money into conservative debt mutual funds.</p>
+        <!-- Calculators -->
+        <h2>Term Life Insurance: The Pillar of Wealth Protection</h2>
+        <div class="info-card">
+            <h3 style="margin-top:0; color:var(--primary);">Why a Pure Term Plan is Non-Negotiable</h3>
+            <p>A <strong>Term Insurance Plan</strong> provides pure financial protection for your family. If the primary earning member passes away, the nominee receives a tax-free lump sum payout to settle loans and fund living expenses.</p>
         </div>
 
-        <div class="driver-card">
-          <div class="driver-icon">🛢️</div>
-          <h4>3. Crude Oil Prices Dropped (-6%)</h4>
-          <p>Oil prices dropped to around <strong>$87–$88 per barrel</strong> as peace talks improved around the Strait of Hormuz (Middle East shipping route). Lower oil prices are very beneficial for India's economy and help keep petrol and inflation under control.</p>
+        <h3>Quick Term Life Need Calculator</h3>
+        <div class="calc-container">
+            <div class="calc-inputs">
+                <label>Annual Take-Home Income (₹):</label>
+                <input type="number" id="termIncome-en" value="1200000" step="50000">
+                <label>Total Outstanding Loans (₹):</label>
+                <input type="number" id="termLoans-en" value="3000000" step="50000">
+                <label>Existing Life Insurance Cover (₹):</label>
+                <input type="number" id="termCover-en" value="500000" step="50000">
+                <button class="btn btn-primary" onclick="calculateTermPlan('en')" style="margin-top: 15px; width: 100%;">Calculate Recommended Cover</button>
+            </div>
+            <div class="calc-result">
+                <h4>Recommended Term Cover:</h4>
+                <div class="big-number" id="termResultDisplay-en">₹ 2.05 Cr</div>
+                <p style="color:#64748b; font-size:0.85em; margin:0;">Formula: (15 × Annual Income + Liabilities) - Existing Cover</p>
+            </div>
         </div>
 
-        <div class="driver-card">
-          <div class="driver-icon">📊</div>
-          <h4>4. Broader Market Resilience</h4>
-          <p>Mid-cap (+0.52%) and small-cap (+0.51%) stock indices closed higher for the week. Strong domestic institutional buying and steady retail SIP inflows continue to provide robust support to the Indian equity markets.</p>
+        <h2>SIP Goal Planning Calculator</h2>
+        <div class="calc-container">
+            <div class="calc-inputs">
+                <label>Monthly SIP Amount (₹):</label>
+                <input type="number" id="sipAmount-en" value="10000" step="500">
+                <label>Investment Duration (Years):</label>
+                <input type="number" id="sipYears-en" value="10" min="1" max="40">
+                <label>Expected Annual Return (%):</label>
+                <input type="number" id="sipRate-en" value="12" step="0.5">
+                <button class="btn btn-primary" onclick="calculateSIP('en')" style="margin-top: 15px; width: 100%;">Calculate Future Wealth</button>
+            </div>
+            <div class="calc-result">
+                <h4>Estimated Maturity Corpus:</h4>
+                <div class="big-number" id="sipCorpusDisplay-en">₹ 23.23 Lakhs</div>
+                <p style="margin:5px 0 0 0; color:#64748b; font-size:0.85em;">Total Invested: <strong id="sipInvestedDisplay-en">₹ 12.00 Lakhs</strong></p>
+                <p style="margin:0; color:var(--success); font-size:0.85em;">Estimated Wealth Gain: <strong id="sipGainDisplay-en">₹ 11.23 Lakhs</strong></p>
+            </div>
         </div>
 
-      </div>
-    </section>
+        <h2>Actionable Steps for Investors (September 2026)</h2>
+        <ul class="action-list">
+            <li><strong>Do Not Panic About Minor Dips:</strong> A 1% dip in indices like Sensex and Nifty is regular market breathing. Continue your monthly SIPs without interruption.</li>
+            <li><strong>Deploy Idle Cash in Debt Funds:</strong> With G-Sec yields at <strong>6.97%</strong>, Corporate Bond and Short Duration debt funds are ideal for earning stable income.</li>
+            <li><strong>Verify Your Term Cover:</strong> Make sure coverage is at least 15 times your annual family expenditure plus outstanding loans.</li>
+            <li><strong>Check Cashless Mediclaim Readiness:</strong> Ensure your existing health policy has an updated KYC and adequate base cover (₹20L–₹50L).</li>
+        </ul>
 
-    <!-- Filterable Table Section -->
-    <section class="section" style="padding-top: 0;">
-      <h3 class="section-title">Complete Market Performance Overview</h3>
-      <p class="section-intro">Use the filters below to easily compare stock indices, fixed income returns, crude oil, and currency rates.</p>
-
-      <div class="sector-table-wrap">
-        <div class="table-filter-bar">
-          <span style="font-weight: 700; font-size: 14px; color: var(--primary-dark);">Filter Category:</span>
-          <div class="filter-pills">
-            <button class="pill-btn active" onclick="filterTable('all')">Show All</button>
-            <button class="pill-btn" onclick="filterTable('equities')">Stocks & Funds</button>
-            <button class="pill-btn" onclick="filterTable('fixed-income')">Bonds & Safe Returns</button>
-            <button class="pill-btn" onclick="filterTable('macro')">Crude & Currency</button>
-          </div>
+        <div class="cta-box">
+            <h2>Get a Free Portfolio Review</h2>
+            <p>Unsure if your current mutual funds and insurance policies align with your financial goals? Let our experts analyze your portfolio to optimize your returns.</p>
+            <a href="https://wa.me/919152049967" target="_blank" class="btn btn-whatsapp" style="padding: 12px 24px; margin-right: 10px;">💬 Chat on WhatsApp</a>
+            <a href="tel:9152049967" class="btn btn-light" style="padding: 12px 24px;">📞 Request a Call</a>
         </div>
-        <table class="data-table" id="marketTable">
-          <thead>
-            <tr>
-              <th>Asset / Index Name</th>
-              <th>Current Rate / Level</th>
-              <th>Weekly Change</th>
-              <th>What It Means For You</th>
-              <th>Status Tag</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr data-category="equities">
-              <td><strong>BSE Sensex</strong></td>
-              <td>77,264.51</td>
-              <td style="color: var(--accent-red); font-weight: 700;">-0.36% (-279 pts)</td>
-              <td>Small weekly dip, rescued by Friday's IT stock recovery (+330 pts).</td>
-              <td><span class="tag tag-resilient">Consolidating</span></td>
-            </tr>
-            <tr data-category="equities">
-              <td><strong>NSE Nifty 50</strong></td>
-              <td>24,175.65</td>
-              <td style="color: var(--accent-red); font-weight: 700;">-0.31% (-75 pts)</td>
-              <td>Large companies saw minor pressure, but overall market remains stable.</td>
-              <td><span class="tag tag-resilient">Consolidating</span></td>
-            </tr>
-            <tr data-category="equities">
-              <td><strong>Midcap & Smallcap Index</strong></td>
-              <td>Broader Market</td>
-              <td style="color: var(--secondary-dark); font-weight: 700;">+0.52% WoW</td>
-              <td>Medium and small companies closed higher. Good for long-term SIP investors.</td>
-              <td><span class="tag tag-positive">Outperforming</span></td>
-            </tr>
-            <tr data-category="fixed-income">
-              <td><strong>10-Yr Govt Bond Interest Rate</strong></td>
-              <td>6.91%</td>
-              <td style="color: var(--primary); font-weight: 700;">⚡ 2-Month High</td>
-              <td>Great opportunity to lock in high interest returns in short-term debt funds.</td>
-              <td><span class="tag tag-positive">High Yield</span></td>
-            </tr>
-            <tr data-category="macro">
-              <td><strong>Brent Crude Oil</strong></td>
-              <td>$87.00 – $88.00 / bbl</td>
-              <td style="color: var(--secondary-dark); font-weight: 700;">📉 -6.00% WoW</td>
-              <td>Lower fuel cost risk helps keep Indian inflation low and companies profitable.</td>
-              <td><span class="tag tag-positive">Macro Relief</span></td>
-            </tr>
-            <tr data-category="macro">
-              <td><strong>US Dollar vs Indian Rupee</strong></td>
-              <td>₹95.25 – ₹95.57</td>
-              <td style="color: var(--primary); font-weight: 700;">🛡️ Steady Range</td>
-              <td>Rupee remains stable, backed by foreign investments coming into India.</td>
-              <td><span class="tag tag-resilient">Stable</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+    </div>
 
-    <!-- HEALTH INSURANCE IMPORTANCE SECTION -->
-    <section class="section" style="padding-top: 0;">
-      <h3 class="section-title">Wealth Protection: Medical Insurance & Latest Rules</h3>
-      <p class="section-intro">Before growing your money in stocks or mutual funds, you must protect your hard-earned savings from unexpected medical emergencies. Here is why health insurance is your primary family shield.</p>
 
-      <div class="insurance-card">
-        <div class="insurance-header">
-          <div class="insurance-icon-badge">🏥</div>
-          <div>
-            <h4 style="font-size: 20px; color: var(--primary-dark); font-weight: 800;">Why Medical Insurance is Non-Negotiable Today</h4>
-            <p style="font-size: 14px; color: var(--text-muted);">Medical expenses in India grow at over <strong>14% every year</strong>—twice as fast as regular inflation. A single hospital stay without adequate insurance can easily wipe out 3 to 5 years of mutual fund SIP gains.</p>
-          </div>
+    <!-- ======================= MARATHI CONTENT ======================= -->
+    <div class="container" id="content-mr" style="display: none;">
+        <header class="header-main">
+            <div class="brand-wrapper">
+                <div class="logo-placeholder">
+                    <img src="M-Vita Name 2.jpg" alt="Logo" style="max-width:100%; max-height:100%; display:none;" onerror="this.style.display='none';">
+                    <span>COMPANY LOGO</span>
+                </div>
+                <div class="brand-text">
+                    <h1>एम-व्हिटा सर्व्हिसेस (M-VITA SERVICES)</h1>
+                    <p>म्युच्युअल फंड • मुदत विमा (टर्म इन्शुरन्स) • आरोग्य संरक्षण • पेन्शन</p>
+                </div>
+            </div>
+            <div class="actions">
+                <a href="https://wa.me/919152049967" class="btn btn-whatsapp" target="_blank">💬 व्हॉट्सॲप करा</a>
+                <a href="tel:9152049967" class="btn btn-primary">श्रीराम समुद्र यांना कॉल करा</a>
+            </div>
+        </header>
+
+        <p style="color: var(--accent); font-weight: bold; font-size: 0.85em; letter-spacing: 1px; text-transform: uppercase;">साप्ताहिक गुंतवणूकदार वृत्तांत</p>
+        <h2>बाजार आढावा (३० ऑगस्ट – ४ सप्टेंबर २०२६)</h2>
+        <p class="lead-subtext">भारतीय शेअर बाजार, सुरक्षित परतावा देणारे पर्याय, कमोडिटी (सोने-तेल) आणि योग्य विमा संरक्षणाची सोपी माहिती.</p>
+
+        <!-- KPI Cards -->
+        <div class="grid-cards">
+            <div class="card red">
+                <h3>बीएसई सेन्सेक्स <span>📉 इक्विटी</span></h3>
+                <div class="value">७६,५१५.४३</div>
+                <span class="badge down">-०.९७% (-७४९ पॉईंट्स)</span>
+                <p class="desc">मोठ्या कंपन्यांच्या शेअर्समध्ये विक्रीचा दबाव.</p>
+            </div>
+            <div class="card red">
+                <h3>एनएसई निफ्टी ५० <span>📉 इक्विटी</span></h3>
+                <div class="value">२३,८९७.७०</div>
+                <span class="badge down">-१.१५% (-२७८ पॉईंट्स)</span>
+                <p class="desc">प्रमुख निर्देशांकात या आठवड्यात घसरण.</p>
+            </div>
+            <div class="card green">
+                <h3>१०-वर्षीय सरकारी बाँड <span>🏛️ सुरक्षित परतावा</span></h3>
+                <div class="value">६.९७%</div>
+                <span class="badge up">व्याजदरात वाढ</span>
+                <p class="desc">सुरक्षित डेट फंडात गुंतवणूक करण्याची सुवर्णसंधी.</p>
+            </div>
+            <div class="card gold">
+                <h3>ब्रेंट क्रूड (कच्चे तेल) <span>🛢️ इंधन</span></h3>
+                <div class="value">$९५.९० - $९६.३०</div>
+                <span class="badge down">दरात मोठी वाढ</span>
+                <p class="desc">जागतिक तणावामुळे तेलाच्या किमतीत वाढ.</p>
+            </div>
+            <div class="card gold">
+                <h3>सोने आणि चांदी <span>🪙 धातू</span></h3>
+                <div class="value">₹१,५५,३६०</div>
+                <span class="badge up">सोने / १० ग्रॅम</span>
+                <p class="desc">चांदीचे दर ₹२,५५,१०० / किलो वर स्थिर.</p>
+            </div>
         </div>
 
-        <!-- Latest Insurance News Grid -->
-        <h4 style="font-size: 16px; color: var(--primary-dark); font-weight: 700; margin-top: 15px;">Recent Regulatory News & Customer Benefits (IRDAI Updates):</h4>
+        <!-- Interactive Line Charts Section -->
+        <h2>आठवड्यातील बाजाराचा कल (चार्ट)</h2>
+        <div class="chart-grid">
+            <div class="chart-box">
+                <h4 style="margin: 0 0 10px 0; color: var(--primary);">शेअर बाजार निर्देशांक (निफ्टी ५० आणि सेन्सेक्स)</h4>
+                <canvas id="indexChart-mr" height="200"></canvas>
+            </div>
+            <div class="chart-box">
+                <h4 style="margin: 0 0 10px 0; color: var(--primary);">कमोडिटी (कच्चे तेल आणि सोने)</h4>
+                <canvas id="commodityChart-mr" height="200"></canvas>
+            </div>
+        </div>
+
+        <!-- Plain English Explanation -->
+        <h2>या आठवड्यात बाजारात काय घडले?</h2>
+        <div class="info-card">
+            <p><strong>१. जागतिक बाजारात वाढत्या तेलाच्या किमती:</strong> मध्यपूर्वेतील संघर्षामुळे तेल पुरवठ्याबाबत चिंता निर्माण झाली आहे, ज्यामुळे ब्रेंट क्रूडची किंमत $९६ प्रति बॅरलच्या जवळ पोहोचली आहे. भारत मोठ्या प्रमाणावर तेल आयात करत असल्याने याचा कॉर्पोरेट नफ्यावर थोडा दबाव येऊ शकतो.</p>
+            <p><strong>२. विदेशी गुंतवणुकीमुळे रुपया मजबूत:</strong> शेअर बाजारात थोडी घसरण पाहायला मिळाली असली तरी, विदेशी संस्थात्मक गुंतवणूकदारांनी (FII) भारतीय कंपन्यांमध्ये गुंतवणूक केल्यामुळे अमेरिकन डॉलरच्या तुलनेत भारतीय रुपया ₹९४.४६ वर मजबूत राहिला.</p>
+            <p><strong>३. बाँड्सवर आकर्षक परतावा:</strong> १०-वर्षीय सरकारी बाँडचा व्याजदर <strong>६.९७%</strong> पर्यंत वाढला आहे. जे गुंतवणूकदार शेअर बाजारातील जोखीम टाळू इच्छितात, त्यांच्यासाठी 'शॉर्ट ड्युरेशन' आणि 'कॉर्पोरेट बाँड फंड' मध्ये स्थिर परतावा मिळवण्याची ही उत्तम वेळ आहे.</p>
+        </div>
+
+        <!-- Mutual Fund Category Performance -->
+        <h2>म्युच्युअल फंड श्रेणी: त्यांची कामगिरी कशी राहिली?</h2>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>फंड श्रेणी (Category)</th>
+                        <th>साप्ताहिक कामगिरी</th>
+                        <th>मागील ३ वर्षांचा परतावा</th>
+                        <th>मागील ५ वर्षांचा परतावा</th>
+                        <th>कोणी गुंतवणूक करावी?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>लार्ज कॅप फंड</strong></td>
+                        <td><span style="color: var(--danger); font-weight:600;">-१.०५%</span></td>
+                        <td>१४% - १६%</td>
+                        <td>१३% - १५%</td>
+                        <td>पहिल्यांदाच गुंतवणूक करणारे आणि आघाडीच्या १०० कंपन्यांमध्ये स्थिरता शोधणारे.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>फ्लेक्सी कॅप फंड</strong></td>
+                        <td><span style="color: var(--danger); font-weight:600;">-०.६५%</span></td>
+                        <td>१६% - १९%</td>
+                        <td>१५% - १८%</td>
+                        <td>जे फंड मॅनेजरवर सर्व प्रकारच्या कंपन्यांमध्ये गुंतवणूक करण्याचा निर्णय सोपवतात.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>मल्टी कॅप फंड</strong></td>
+                        <td><span style="color: var(--danger); font-weight:600;">-०.४५%</span></td>
+                        <td>१८% - २१%</td>
+                        <td>१६% - १९%</td>
+                        <td>लार्ज, मिड आणि स्मॉल कॅप मध्ये समान (प्रत्येकी २५%) गुंतवणूक करू इच्छिणारे.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>मिड कॅप फंड</strong></td>
+                        <td><span style="color: var(--danger); font-weight:600;">-०.२५%</span></td>
+                        <td>२२% - २६%</td>
+                        <td>२०% - २४%</td>
+                        <td>५+ वर्षांचा दृष्टिकोन ठेवून उदयोन्मुख कंपन्यांमधून जास्त वाढ अपेक्षित असणारे.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>स्मॉल कॅप फंड</strong></td>
+                        <td><span style="color: var(--success); font-weight:600;">+०.२२%</span></td>
+                        <td>२६% - ३०%</td>
+                        <td>२२% - २८%</td>
+                        <td>दीर्घकालीन गुंतवणूकदार जे अल्पकालीन घसरणीकडे दुर्लक्ष करू शकतात.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>अग्रेसिव्ह हायब्रिड फंड</strong></td>
+                        <td><span style="color: var(--danger); font-weight:600;">-०.४०%</span></td>
+                        <td>१४% - १७%</td>
+                        <td>१२% - १५%</td>
+                        <td>समसमान जोखीम घेणारे (~७०% शेअर्स + ~३०% सुरक्षित डेट) ज्यांना संतुलन हवे आहे.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>कॉन्झर्व्हेटिव्ह हायब्रिड फंड</strong></td>
+                        <td><span style="color: var(--success); font-weight:600;">+०.१२%</span></td>
+                        <td>८% - १०%</td>
+                        <td>८% - ९%</td>
+                        <td>ज्यांना मुद्दलाची सुरक्षितता महत्त्वाची वाटते (~७५% डेट) व शेअर्समधून थोडी वाढ हवी आहे.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
         
-        <div class="insurance-news-grid">
-          <div class="news-box">
-            <h4>👴 1. No Age Limit on Health Policies</h4>
-            <p>IRDAI has removed the 65-year age limit on purchasing new health insurance policies. Senior citizens can now secure health insurance coverage regardless of age.</p>
-          </div>
-
-          <div class="news-box">
-            <h4>⏱️ 2. Shorter Pre-Existing Illness Waiting Period</h4>
-            <p>The maximum waiting period for pre-existing illnesses (like diabetes or hypertension) has been reduced from 4 years to <strong>3 years</strong> across all insurance companies.</p>
-          </div>
-
-          <div class="news-box">
-            <h4>⚡ 3. 1-Hour Cashless Claim Approvals</h4>
-            <p>Hospitals and insurers are now mandated to process cashless pre-authorization within <strong>1 hour</strong>, reducing emergency stress for patients and families.</p>
-          </div>
+        <div style="text-align: right; margin-top: 15px; margin-bottom: 30px;">
+            <a href="https://www.m-vitaservices.in/riskcalc.html" target="_blank" class="action-link">➔ तुमची जोखीम क्षमता (Risk Profile) तपासा</a>
         </div>
 
-        <!-- Interactive Health Insurance Estimator -->
-        <div class="health-calc-box">
-          <h4 style="font-size: 16px; color: var(--primary-dark); font-weight: 700; margin-bottom: 12px;">🏥 Quick Health Insurance Cover Estimator</h4>
-          <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 15px;">Find out how much health insurance cover your family needs to prevent medical bills from touching your investments:</p>
-          
-          <div class="health-calc-grid">
-            <div>
-              <div style="margin-bottom: 12px;">
-                <label style="font-size: 13px; font-weight: 700; color: var(--text-main); display: block; margin-bottom: 4px;">Select Family Type:</label>
-                <select id="insFamily" onchange="calcInsurance()" style="width: 100%; padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border); font-family: inherit; font-size: 13.5px;">
-                  <option value="individual">Individual (Single Adult)</option>
-                  <option value="couple">Couple (Husband & Wife)</option>
-                  <option value="family1" selected>Family Floater (2 Adults + 1 Child)</option>
-                  <option value="family2">Family Floater (2 Adults + 2 Children)</option>
-                  <option value="seniors">Senior Parents (Age 60+)</option>
-                </select>
-              </div>
+        <!-- Calculators -->
+        <h2>टर्म लाईफ इन्शुरन्स: संपत्ती संरक्षणाचा मुख्य आधार</h2>
+        <div class="info-card">
+            <h3 style="margin-top:0; color:var(--primary);">प्युअर टर्म प्लॅन का आवश्यक आहे?</h3>
+            <p><strong>टर्म इन्शुरन्स प्लॅन</strong> तुमच्या कुटुंबाला आर्थिक सुरक्षा देतो. कुटुंबातील मुख्य कमावणाऱ्या व्यक्तीचा मृत्यू झाल्यास, कुटुंबाच्या उदरनिर्वाहासाठी आणि कर्ज फेडण्यासाठी नॉमिनीला एकरकमी करमुक्त रक्कम मिळते.</p>
+        </div>
 
-              <div>
-                <label style="font-size: 13px; font-weight: 700; color: var(--text-main); display: block; margin-bottom: 4px;">City Tier / Healthcare Cost:</label>
-                <select id="insCity" onchange="calcInsurance()" style="width: 100%; padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border); font-family: inherit; font-size: 13.5px;">
-                  <option value="metro" selected>Metro City (Mumbai, Pune, Delhi, Bengaluru - High Cost)</option>
-                  <option value="tier1">Tier 1 / Tier 2 City (Moderate Cost)</option>
-                </select>
-              </div>
+        <h3>टर्म कव्हर कॅल्क्युलेटर (आवश्यक विमा संरक्षण मोजा)</h3>
+        <div class="calc-container">
+            <div class="calc-inputs">
+                <label>वार्षिक उत्पन्न (हातात मिळणारे) (₹):</label>
+                <input type="number" id="termIncome-mr" value="1200000" step="50000">
+                <label>एकूण कर्ज / देणी (₹):</label>
+                <input type="number" id="termLoans-mr" value="3000000" step="50000">
+                <label>सध्याचे जीवन विमा संरक्षण (₹):</label>
+                <input type="number" id="termCover-mr" value="500000" step="50000">
+                <button class="btn btn-primary" onclick="calculateTermPlan('mr')" style="margin-top: 15px; width: 100%;">आवश्यक कव्हर मोजा</button>
             </div>
-
-            <div style="background: var(--secondary-light); border: 1px solid #A7F3D0; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: center;">
-              <span style="font-size: 12px; font-weight: 700; color: var(--secondary-dark); text-transform: uppercase;">Recommended Minimum Health Cover:</span>
-              <strong id="insResultSum" style="font-size: 24px; color: var(--secondary-dark); margin: 4px 0;">₹15 Lakhs to ₹25 Lakhs</strong>
-              <p id="insResultDesc" style="font-size: 12.5px; color: var(--text-main); line-height: 1.4;">
-                Base Cover: ₹10 Lakhs + ₹15 Lakhs Super Top-Up (Most cost-effective combo).
-              </p>
+            <div class="calc-result">
+                <h4>आवश्यक टर्म कव्हर:</h4>
+                <div class="big-number" id="termResultDisplay-mr">₹ २.०५ कोटी</div>
+                <p style="color:#64748b; font-size:0.85em; margin:0;">सूत्र: (१५ × वार्षिक उत्पन्न + कर्ज) - सध्याचे विमा संरक्षण</p>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Fixed Income Yield Shield Banner -->
-    <div class="shield-banner">
-      <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">Opportunity: High Guaranteed-Style Debt Yields</h3>
-      <p style="font-size: 14.5px; max-width: 800px; opacity: 0.95;">
-        With Government Bond rates at <strong>6.91%</strong>, you can lock in high carry yields with low risk. M-Vita Services recommends allocating surplus bank cash into Short Duration Funds and Banking/PSU Debt Funds.
-      </p>
-
-      <div class="shield-grid">
-        <div class="shield-stat">
-          <div class="shield-stat-title">Short Duration Funds</div>
-          <div class="shield-stat-value">6.8% - 7.2%</div>
-          <div class="shield-stat-desc">Low risk, high liquidity for 1 to 3 year money.</div>
         </div>
 
-        <div class="shield-stat">
-          <div class="shield-stat-title">AAA Corporate Bonds</div>
-          <div class="shield-stat-value">7.2% - 7.6%</div>
-          <div class="shield-stat-desc">Top quality company bonds for predictable annual returns.</div>
+        <h2>एसआयपी (SIP) ध्येय नियोजन कॅल्क्युलेटर</h2>
+        <div class="calc-container">
+            <div class="calc-inputs">
+                <label>मासिक SIP रक्कम (₹):</label>
+                <input type="number" id="sipAmount-mr" value="10000" step="500">
+                <label>गुंतवणुकीचा कालावधी (वर्षे):</label>
+                <input type="number" id="sipYears-mr" value="10" min="1" max="40">
+                <label>अपेक्षित वार्षिक परतावा (%):</label>
+                <input type="number" id="sipRate-mr" value="12" step="0.5">
+                <button class="btn btn-primary" onclick="calculateSIP('mr')" style="margin-top: 15px; width: 100%;">भविष्यातील संपत्ती मोजा</button>
+            </div>
+            <div class="calc-result">
+                <h4>अपेक्षित मुदतपूर्ती रक्कम (Corpus):</h4>
+                <div class="big-number" id="sipCorpusDisplay-mr">₹ २३.२३ लाख</div>
+                <p style="margin:5px 0 0 0; color:#64748b; font-size:0.85em;">एकूण गुंतवणूक: <strong id="sipInvestedDisplay-mr">₹ १२.०० लाख</strong></p>
+                <p style="margin:0; color:var(--success); font-size:0.85em;">अपेक्षित नफा: <strong id="sipGainDisplay-mr">₹ ११.२३ लाख</strong></p>
+            </div>
         </div>
 
-        <div class="shield-stat">
-          <div class="shield-stat-title">Gilt Mutual Funds</div>
-          <div class="shield-stat-value">Double Digit</div>
-          <div class="shield-stat-desc">Opportunity for extra capital gains when interest rates drop.</div>
+        <h2>गुंतवणूकदारांसाठी आवश्यक पावले (सप्टेंबर २०२६)</h2>
+        <ul class="action-list">
+            <li><strong>किरकोळ घसरणीला घाबरू नका:</strong> सेन्सेक्स आणि निफ्टी मधील १% ची घसरण ही सामान्य गोष्ट आहे. त्यामुळे तुमच्या चालू असलेल्या SIP अजिबात थांबवू नका.</li>
+            <li><strong>पडून असलेली रोकड डेट फंडात गुंतवा:</strong> सरकारी बाँडचे व्याजदर <strong>६.९७%</strong> असल्यामुळे, बँकेतील अतिरिक्त रक्कम 'कॉर्पोरेट बाँड' आणि 'शॉर्ट ड्युरेशन डेट फंडात' गुंतवून चांगला परतावा मिळवा.</li>
+            <li><strong>तुमचे टर्म कव्हर तपासा:</strong> तुमच्या कुटुंबाच्या वार्षिक खर्चाच्या किमान १५ पट + घरातील सर्व कर्ज एवढे जीवन विमा संरक्षण तुमच्याकडे आहे याची खात्री करा.</li>
+            <li><strong>कॅशलेस मेडिक्लेमची तयारी तपासा:</strong> तुमच्या सध्याच्या आरोग्य विमा पॉलिसीचे KYC पूर्ण आहे आणि तुमचे बेसिक कव्हर किमान ₹२० ते ₹५० लाख आहे हे तपासा.</li>
+        </ul>
+
+        <div class="cta-box">
+            <h2>मोफत पोर्टफोलिओ आढावा (Portfolio Review)</h2>
+            <p>तुमचे सध्याचे म्युच्युअल फंड आणि विमा पॉलिसी तुमच्या आर्थिक ध्येयांशी सुसंगत आहेत की नाही याबाबत शंका आहे? तुमचे रिटर्न्स वाढवण्यासाठी आणि जोखीम कमी करण्यासाठी आमच्या तज्ज्ञांकडून मोफत सल्ला घ्या.</p>
+            <a href="https://wa.me/919152049967" target="_blank" class="btn btn-whatsapp" style="padding: 12px 24px; margin-right: 10px;">💬 व्हॉट्सॲप करा</a>
+            <a href="tel:9152049967" class="btn btn-light" style="padding: 12px 24px;">📞 कॉलची विनंती करा</a>
         </div>
-      </div>
     </div>
 
-    <!-- Interactive Calculator & Profile Matcher -->
-    <section class="section" style="padding-top: 0;">
-      <h3 class="section-title">Interactive Investment Planner (SIP & Debt)</h3>
-      <p class="section-intro">See how your money can grow over time. Move the sliders below to calculate your estimated wealth building through monthly SIP investments.</p>
-
-      <div class="calculator-card">
-        <div class="calc-grid">
-          
-          <!-- Inputs Column -->
-          <div>
-            <h4 style="font-size: 16px; color: var(--primary-dark); font-weight: 700; margin-bottom: 16px;">Set Your Monthly Savings</h4>
-            
-            <div class="calc-control">
-              <label>
-                <span>Monthly Investment Amount:</span>
-                <strong id="sipAmountText">₹25,000</strong>
-              </label>
-              <input type="range" min="2000" max="100000" step="1000" value="25000" class="calc-slider" id="sipAmountSlider" oninput="calculateStrategy()">
-            </div>
-
-            <div class="calc-control">
-              <label>
-                <span>Time Horizon (Years):</span>
-                <strong id="sipHorizonText">5 Years</strong>
-              </label>
-              <input type="range" min="1" max="15" step="1" value="5" class="calc-slider" id="sipHorizonSlider" oninput="calculateStrategy()">
-            </div>
-
-            <div class="calc-control">
-              <label style="margin-bottom: 6px; display: block;">Select Investment Objective:</label>
-              <select id="strategyGoal" onchange="calculateStrategy()" style="width: 100%; padding: 9px; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--text-main); background: var(--bg-light);">
-                <option value="accrual">Safe Interest Income (Short Duration Debt Funds - ~7.1%)</option>
-                <option value="duration">High Rate-Cut Gains (Gilt Govt Bond Funds - ~10.5%)</option>
-                <option value="equity">Long-Term Wealth Creation (Equity SIP in Mid/Small Caps - ~12.5%)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Output Results Box -->
-          <div class="calc-result-box">
-            <div class="calc-result-item">
-              <span>Estimated Future Value:</span>
-              <strong id="resCorpus">₹18.42 Lakhs</strong>
-            </div>
-            <div class="calc-result-item">
-              <span>Expected Average Return:</span>
-              <strong id="resReturn" style="color: var(--secondary-dark);">7.10% per year</strong>
-            </div>
-            <div style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed #B8D5EC; font-size: 13px; color: var(--primary-dark);">
-              <strong>💡 Advisory Advice:</strong>
-              <div id="resAdvice" style="margin-top: 4px; font-weight: 500; color: var(--text-main);">
-                Deploy lump-sum cash in Short Duration & Banking/PSU funds to capture current high interest rates.
-              </div>
-            </div>
-          </div>
-
+    <!-- Common Footer -->
+    <div class="container" style="background: transparent; box-shadow: none; padding-top: 0; padding-bottom: 20px;">
+        <div class="footer">
+            <p><strong>M-VITA SERVICES</strong> | AMFI Registered Mutual Fund Distributor | ARN: <strong>ARN-18927</strong></p>
+            <p>Advisor: <strong>Shriram Samudra</strong> | Phone: +91 91520 49967 | Email: mvitaservices@gmail.com</p>
+            <p><em>Disclaimer: Mutual fund investments are subject to market risks. Please read all scheme-related documents carefully before investing. Past performance does not indicate future results. The market data, insurance estimates, and financial projections provided herein are for informational purposes and do not constitute direct legal or financial advice. © 2026 M-Vita Services. All Rights Reserved.</em></p>
         </div>
-      </div>
-    </section>
-
-    <!-- Action Checklist Section -->
-    <section class="section" style="padding-top: 0;">
-      <h3 class="section-title">Actionable Steps for Investors (August 2026)</h3>
-      <div class="checklist-card">
-        
-        <div class="check-item">
-          <div class="check-icon">✓</div>
-          <div class="check-content">
-            <h4>1. Secure Family Health Insurance First</h4>
-            <p>Ensure your family has at least ₹15–25 Lakhs cover (using a Base + Super Top-Up combo) so hospital bills never touch your wealth reserves.</p>
-          </div>
-        </div>
-
-        <div class="check-item">
-          <div class="check-icon">✓</div>
-          <div class="check-content">
-            <h4>2. Lock in Peak 6.91% Interest Rates in Short-Duration Debt Funds</h4>
-            <p>Park emergency or short-term cash into Short Duration and Corporate Bond mutual funds to earn stable return carry.</p>
-          </div>
-        </div>
-
-        <div class="check-item">
-          <div class="check-icon">✓</div>
-          <div class="check-content">
-            <h4>3. Continue Monthly Equity SIPs Without Interruption</h4>
-            <p>Mid-cap (+0.52%) and small-cap (+0.51%) segments remain healthy. Maintain regular SIP installments regardless of short-term benchmark dips.</p>
-          </div>
-        </div>
-
-        <div class="check-item">
-          <div class="check-icon">✓</div>
-          <div class="check-content">
-            <h4>4. Review Portfolio Asset Allocation Regularly</h4>
-            <p>Maintain a balanced asset mix between debt funds for capital preservation and equity funds for long-term growth.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CTA Contact Banner -->
-    <div class="cta-banner">
-      <h3>Need Personal Portfolio or Health Insurance Advice?</h3>
-      <p>Connect directly with Shriram Samudra at M-Vita Services to review your mutual funds, lock in high bond rates, or optimize family health insurance cover.</p>
-      <div class="cta-actions">
-        <a href="https://wa.me/919152049967?text=Hello%20Shriram,%20I%20want%20to%20review%20my%20mutual%20fund%20portfolio%20and%20health%20insurance." target="_blank" class="btn btn-whatsapp">
-          💬 Chat on WhatsApp (+91 91520 49967)
-        </a>
-        <a href="tel:+919152049967" class="btn btn-primary">
-          📞 Call Shriram Samudra Direct
-        </a>
-      </div>
     </div>
 
-  </div>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-distributor">
-        <strong>M-VITA SERVICES</strong> | AMFI Registered Mutual Fund Distributor | ARN: <strong>ARN-18927</strong><br>
-        Services: Mutual Funds • Comprehensive Health Insurance • NPS • Sovereign Bonds & Fixed Income<br>
-        Financial Advisor: <strong>Shriram Samudra</strong> | Phone: <strong>+91 91520 49967</strong> | Email: <strong>mvitaservices@gmail.com</strong>
-      </div>
-      
-      <div class="footer-disclaimer">
-        <strong>Disclaimer:</strong> Mutual Fund investments are subject to market risks, read all scheme related documents carefully before investing. Past performance is not an indicator of future returns. The market & health insurance guidance provided herein is for informational and educational purposes for the week of August 24–28, 2026, and does not constitute formal legal advice.
-      </div>
-
-      <div class="footer-bottom">
-        <div>© 2026 M-Vita Services. All Rights Reserved.</div>
-        <div>Weekly Market & Protection Brief: Aug 24 – 28, 2026</div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- JavaScript Application Logic -->
-  <script>
-    // Global Chart Reference
-    let marketChartInstance = null;
-
-    // Layman Friendly Chart Datasets
-    const chartConfigs = {
-      equity: {
-        type: 'bar',
-        data: {
-          labels: ['Nifty 50', 'BSE Sensex', 'Midcap Index', 'Brent Crude Oil'],
-          datasets: [{
-            label: 'Weekly Change (%)',
-            data: [-0.31, -0.36, 0.52, -6.00],
-            backgroundColor: [
-              'rgba(217, 56, 58, 0.85)',
-              'rgba(217, 56, 58, 0.85)',
-              'rgba(0, 166, 81, 0.85)',
-              'rgba(0, 90, 156, 0.85)'
-            ],
-            borderColor: [
-              '#D9383A',
-              '#D9383A',
-              '#008742',
-              '#003F6E'
-            ],
-            borderWidth: 1.5
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              callbacks: {
-                label: function(ctx) {
-                  return ctx.raw > 0 ? ` +${ctx.raw}% Change` : ` ${ctx.raw}% Change`;
-                }
-              }
+    <!-- JavaScript Logic for Language Toggle, Charts, and Calculators -->
+    <script>
+        // Language Toggle Logic
+        function setLang(lang) {
+            if(lang === 'mr') {
+                document.getElementById('content-en').style.display = 'none';
+                document.getElementById('content-mr').style.display = 'block';
+                document.getElementById('btn-mr').classList.add('active');
+                document.getElementById('btn-en').classList.remove('active');
+                document.getElementById('amfi-text').innerHTML = "एएमएफआय नोंदणीकृत म्युच्युअल फंड वितरक | ARN: <strong>ARN-18927</strong>";
+            } else {
+                document.getElementById('content-mr').style.display = 'none';
+                document.getElementById('content-en').style.display = 'block';
+                document.getElementById('btn-en').classList.add('active');
+                document.getElementById('btn-mr').classList.remove('active');
+                document.getElementById('amfi-text').innerHTML = "AMFI Registered Mutual Fund Distributor | ARN: <strong>ARN-18927</strong>";
             }
-          },
-          scales: {
-            y: { title: { display: true, text: 'Weekly Return (%)' }, grid: { color: 'rgba(0,0,0,0.05)' } },
-            x: { grid: { display: false } }
-          }
         }
-      },
-      yield: {
-        type: 'line',
-        data: {
-          labels: ['June 2026', 'July 2026', 'Early August 2026', 'Aug 24-28 (Current)'],
-          datasets: [{
-            label: '10-Yr Government Interest Rate (%)',
-            data: [6.78, 6.82, 6.85, 6.91],
-            borderColor: '#005A9C',
-            backgroundColor: 'rgba(0, 90, 156, 0.12)',
-            fill: true,
-            tension: 0.3,
-            pointRadius: 6,
-            pointBackgroundColor: '#003F6E'
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: true, position: 'top' },
-            tooltip: {
-              callbacks: {
-                label: function(ctx) { return ` Govt Interest Yield: ${ctx.raw}%`; }
-              }
-            }
-          },
-          scales: {
-            y: { min: 6.70, max: 7.00, title: { display: true, text: 'Interest Yield (%)' } }
-          }
+
+        // Initialize Charts for both languages
+        const chartDataIndex = {
+            labels: ['Mon (Aug 31)', 'Tue (Sep 1)', 'Wed (Sep 2)', 'Thu (Sep 3)', 'Fri (Sep 4)'],
+            datasets: [
+                { label: 'Nifty 50', data: [24150, 24080, 23990, 23920, 23897.7], borderColor: '#0056b3', backgroundColor: 'rgba(0, 86, 179, 0.08)', tension: 0.3, fill: true },
+                { label: 'Sensex (Scaled / 3.2)', data: [24110, 24020, 23950, 23920, 23911], borderColor: '#dc3545', borderDash: [5, 5], tension: 0.3, fill: false }
+            ]
+        };
+        const chartDataCommodity = {
+            labels: ['Mon (Aug 31)', 'Tue (Sep 1)', 'Wed (Sep 2)', 'Thu (Sep 3)', 'Fri (Sep 4)'],
+            datasets: [
+                { label: 'Brent Crude ($/bbl)', data: [88.5, 90.2, 92.4, 94.8, 96.1], borderColor: '#f39c12', backgroundColor: 'rgba(243, 156, 18, 0.1)', tension: 0.3, fill: true },
+                { label: 'Gold (₹/10g / 1000)', data: [154.2, 154.5, 154.9, 155.1, 155.36], borderColor: '#28a745', tension: 0.3, fill: false }
+            ]
+        };
+
+        ['en', 'mr'].forEach(lang => {
+            new Chart(document.getElementById(`indexChart-${lang}`).getContext('2d'), { type: 'line', data: chartDataIndex, options: { responsive: true, plugins: { legend: { position: 'bottom' } } } });
+            new Chart(document.getElementById(`commodityChart-${lang}`).getContext('2d'), { type: 'line', data: chartDataCommodity, options: { responsive: true, plugins: { legend: { position: 'bottom' } } } });
+        });
+
+        // Term Insurance Calculator Logic
+        function calculateTermPlan(lang) {
+            const income = parseFloat(document.getElementById(`termIncome-${lang}`).value) || 0;
+            const loans = parseFloat(document.getElementById(`termLoans-${lang}`).value) || 0;
+            const existing = parseFloat(document.getElementById(`termCover-${lang}`).value) || 0;
+            const required = (income * 15) + loans - existing;
+            const inCrores = (required / 10000000).toFixed(2);
+            const prefix = lang === 'mr' ? '₹ ' : '₹ ';
+            const suffix = lang === 'mr' ? ' कोटी' : ' Cr';
+            document.getElementById(`termResultDisplay-${lang}`).innerText = prefix + inCrores + suffix;
         }
-      },
-      macro: {
-        type: 'radar',
-        data: {
-          labels: [
-            'Crude Drop (-6%)',
-            'Govt Yield High (6.91%)',
-            'Midcap Resilience (+0.52%)',
-            'Rupee Stability',
-            'IT Sector Rally (+0.43%)'
-          ],
-          datasets: [{
-            label: 'Market Stability Index',
-            data: [88, 92, 85, 87, 85],
-            backgroundColor: 'rgba(0, 166, 81, 0.25)',
-            borderColor: '#008742',
-            pointBackgroundColor: '#005A9C',
-            borderWidth: 2
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: true, position: 'top' } },
-          scales: { r: { ticks: { display: false } } }
+
+        // SIP Wealth Calculator Logic
+        function calculateSIP(lang) {
+            const p = parseFloat(document.getElementById(`sipAmount-${lang}`).value) || 0;
+            const years = parseFloat(document.getElementById(`sipYears-${lang}`).value) || 0;
+            const annualRate = parseFloat(document.getElementById(`sipRate-${lang}`).value) || 0;
+
+            const n = years * 12;
+            const i = (annualRate / 100) / 12;
+
+            const fv = p * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+            const totalInvested = p * n;
+            const wealthGain = fv - totalInvested;
+
+            const formatCurrency = (val, lang) => {
+                const isMr = lang === 'mr';
+                if (val >= 10000000) return '₹ ' + (val / 10000000).toFixed(2) + (isMr ? ' कोटी' : ' Cr');
+                return '₹ ' + (val / 100000).toFixed(2) + (isMr ? ' लाख' : ' Lakhs');
+            };
+
+            document.getElementById(`sipCorpusDisplay-${lang}`).innerText = formatCurrency(fv, lang);
+            document.getElementById(`sipInvestedDisplay-${lang}`).innerText = formatCurrency(totalInvested, lang);
+            document.getElementById(`sipGainDisplay-${lang}`).innerText = formatCurrency(wealthGain, lang);
         }
-      }
-    };
 
-    // Initialize Chart
-    function renderChart(viewType) {
-      const ctx = document.getElementById('marketChart').getContext('2d');
-      if (marketChartInstance) {
-        marketChartInstance.destroy();
-      }
-      const config = chartConfigs[viewType];
-      marketChartInstance = new Chart(ctx, config);
-    }
-
-    function updateChart(viewType) {
-      document.querySelectorAll('.chart-tab-btn').forEach(btn => btn.classList.remove('active'));
-      document.getElementById('tab-' + viewType).classList.add('active');
-      renderChart(viewType);
-    }
-
-    // Table Filter Functionality
-    function filterTable(category) {
-      document.querySelectorAll('.pill-btn').forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
-
-      const rows = document.querySelectorAll('#marketTable tbody tr');
-      rows.forEach(row => {
-        if (category === 'all' || row.getAttribute('data-category') === category) {
-          row.style.display = '';
-        } else {
-          row.style.display = 'none';
-        }
-      });
-    }
-
-    // Health Insurance Calculator Logic
-    function calcInsurance() {
-      const family = document.getElementById('insFamily').value;
-      const city = document.getElementById('insCity').value;
-
-      let sumText = '₹15 Lakhs to ₹25 Lakhs';
-      let descText = 'Base Cover: ₹10 Lakhs + ₹15 Lakhs Super Top-Up (Most cost-effective combo).';
-
-      if (family === 'individual') {
-        if (city === 'metro') {
-          sumText = '₹10 Lakhs to ₹15 Lakhs';
-          descText = 'Base Cover: ₹5 Lakhs + ₹10 Lakhs Super Top-Up.';
-        } else {
-          sumText = '₹7.5 Lakhs to ₹10 Lakhs';
-          descText = 'Base Cover: ₹5 Lakhs + ₹5 Lakhs Top-Up.';
-        }
-      } else if (family === 'couple') {
-        sumText = city === 'metro' ? '₹15 Lakhs to ₹20 Lakhs' : '₹10 Lakhs to ₹15 Lakhs';
-        descText = 'Family Floater Base: ₹10 Lakhs + Super Top-Up.';
-      } else if (family === 'family1' || family === 'family2') {
-        sumText = city === 'metro' ? '₹20 Lakhs to ₹50 Lakhs' : '₹15 Lakhs to ₹25 Lakhs';
-        descText = 'Family Floater Base: ₹10 Lakhs + ₹25 Lakhs Super Top-Up.';
-      } else if (family === 'seniors') {
-        sumText = '₹15 Lakhs to ₹25 Lakhs per Parent';
-        descText = 'Dedicated Senior Citizen Plan with Zero Co-pay & OPD Restoration benefits.';
-      }
-
-      document.getElementById('insResultSum').textContent = sumText;
-      document.getElementById('insResultDesc').textContent = descText;
-    }
-
-    // Interactive SIP & Strategy Calculation Logic
-    function calculateStrategy() {
-      const amount = parseFloat(document.getElementById('sipAmountSlider').value);
-      const years = parseInt(document.getElementById('sipHorizonSlider').value);
-      const goal = document.getElementById('strategyGoal').value;
-
-      document.getElementById('sipAmountText').textContent = '₹' + amount.toLocaleString('en-IN');
-      document.getElementById('sipHorizonText').textContent = years + (years === 1 ? ' Year' : ' Years');
-
-      let returnRate = 0.071;
-      let rateText = '7.10% per year';
-      let adviceText = '';
-
-      if (goal === 'accrual') {
-        returnRate = 0.071;
-        rateText = '7.10% per year';
-        adviceText = 'Deploy capital into Short Duration, Corporate Bond, and Banking & PSU Debt Funds to lock in 6.91% G-Sec rates.';
-      } else if (goal === 'duration') {
-        returnRate = 0.105;
-        rateText = '10.50% per year (Rate Cut Gains)';
-        adviceText = 'Allocate via Nippon India Gilt Fund or Bandhan Gilt Fund to gain capital growth when RBI eventually cuts rates.';
-      } else if (goal === 'equity') {
-        returnRate = 0.125;
-        rateText = '12.50% per year (Equity SIP)';
-        adviceText = 'Continue disciplined monthly SIPs in Large & Midcap funds for long-term compounding.';
-      }
-
-      const months = years * 12;
-      const monthlyRate = returnRate / 12;
-      const futureValue = amount * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate);
-      
-      const lakhs = (futureValue / 100000).toFixed(2);
-      document.getElementById('resCorpus').textContent = `₹${lakhs} Lakhs`;
-      document.getElementById('resReturn').textContent = rateText;
-      document.getElementById('resAdvice').textContent = adviceText;
-    }
-
-    // Initialize application on page load
-    window.addEventListener('load', function() {
-      renderChart('equity');
-      calculateStrategy();
-      calcInsurance();
-    });
-  </script>
+        // Initialize calculators on load
+        ['en', 'mr'].forEach(lang => {
+            calculateTermPlan(lang);
+            calculateSIP(lang);
+        });
+    </script>
 </body>
 </html>
