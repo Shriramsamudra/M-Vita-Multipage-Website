@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Insurance Quotation Request | M - Vita Services</title>
+  
+  <!-- Google Fonts: Inter for crisp legibility & Nunito for rounded logo harmony -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Custom Brand Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            logo: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            mvita: {
+              DEFAULT: '#2473B6',
+              dark: '#1A5A91',
+              darker: '#13446E',
+              light: '#EBF3FA',
+              lighter: '#F5F9FD',
+              border: '#D2E2F1',
+              accent: '#0E9F6E',
+            },
+            charcoal: '#1A2433',
+          },
+          boxShadow: {
+            'card': '0 4px 20px -2px rgba(36, 115, 182, 0.08), 0 2px 6px -1px rgba(26, 36, 51, 0.04)',
+            'soft': '0 2px 10px rgba(36, 115, 182, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+      <!-- Navigation Action: Language Toggle Tab + Link back to Main Website -->
+      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        <!-- English / Marathi Segmented Toggle Tab -->
+        <div role="tablist" aria-label="Language Switcher" class="inline-flex items-center p-1 rounded-xl bg-mvita-lighter border border-mvita-border shadow-xs">
+          <button
+            type="button"
+            id="langBtnEn"
+            role="tab"
+            aria-selected="true"
+            onclick="setLanguage('en')"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-mvita text-white shadow-xs cursor-pointer"
+          >
+            English
+          </button>
+          <button
+            type="button"
+            id="langBtnMr"
+            role="tab"
+            aria-selected="false"
+            onclick="setLanguage('mr')"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-mvita cursor-pointer"
+          >
+            मराठी
+          </button>
+        </div>
+
+        <a 
+          href="https://www.m-vitaservices.in/" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-mvita bg-mvita-light hover:bg-mvita hover:text-white border border-mvita-border transition-all duration-200 shadow-sm"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span data-i18n="backToMainWebsite">Back to Main Website</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO BANNER                                                           -->
+  <!-- ===================================================================== -->
+  <section class="bg-gradient-to-br from-mvita via-mvita-dark to-mvita-darker text-white py-10 sm:py-12 px-4 sm:px-6 no-print">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs sm:text-sm font-medium mb-4">
+        <svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        <span data-i18n="heroBadge">Personalized Health Coverage Advisory</span>
+      </div>
+      <h1 data-i18n="heroTitle" class="text-2xl sm:text-4xl font-bold tracking-tight mb-3">
+        Request Your Health Insurance Quotation
+      </h1>
+      <p data-i18n-html="heroSubtitle" class="text-sky-100 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        Share a few essential details about the members you wish to insure, medical background, and budget. Our team at <strong class="font-semibold text-white">M - Vita Services</strong> will curate tailored plan options for you.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN FORM CONTAINER                                                   -->
+  <!-- ===================================================================== -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 no-print">
+    
+    <!-- Global Validation Banner (Hidden by default) -->
+    <div id="validationAlert" class="hidden mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 flex items-start gap-3 shadow-sm" role="alert">
+      <svg class="w-5 h-5 text-red-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      </svg>
+      <div>
+        <h3 data-i18n="validationTitle" class="text-sm font-semibold">Please review highlighted fields</h3>
+        <p id="validationAlertText" data-i18n="validationSubtitle" class="text-xs sm:text-sm text-red-700 mt-0.5">Some mandatory details are missing or invalid. Please check the fields marked in red below.</p>
+      </div>
+    </div>
+
+    <form id="quoteForm" novalidate class="space-y-7">
+
+      <!-- ================================================================= -->
+      <!-- SECTION 1: PRIMARY CONTACT & RESIDENTIAL LOCATION                 -->
+      <!-- ================================================================= -->
+      <div class="bg-white rounded-2xl border border-mvita-border shadow-card overflow-hidden">
+        <div class="bg-mvita-light/70 border-b border-mvita-border px-5 sm:px-7 py-4 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-mvita text-white font-bold text-sm flex items-center justify-center shrink-0">1</span>
+          <div>
+            <h2 data-i18n="sec1Title" class="text-base sm:text-lg font-bold text-charcoal">Primary Contact & Residential Location</h2>
+            <p data-i18n="sec1Subtitle" class="text-xs text-slate-500">Used for zone-based premium calculation and sending your quotation</p>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Primary Applicant Full Name -->
+          <div>
+            <label for="applicantName" class="block text-sm font-semibold text-charcoal mb-1.5">
+              <span data-i18n="labelApplicantName">Primary Applicant Full Name</span> <span class="text-red-500">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="applicantName" 
+              name="applicantName" 
+              required
+              data-i18n-placeholder="phApplicantName"
+              placeholder="e.g., Rajesh Sharma"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-charcoal placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-mvita/30 focus:border-mvita transition"
+            />
+            <p data-i18n="errApplicantName" class="error-msg hidden text-xs text-red-600 mt-1">Please enter the primary applicant's full name.</p>
+          </div>
+
+          <!-- Residential Pin Code (Mandatory) -->
+          <div>
+            <label for="pinCode" class="block text-sm font-semibold text-charcoal mb-1.5">
+              <span data-i18n="labelPinCode">Residential Address Pin Code</span> <span class="text-red-500">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="pinCode" 
+              name="pinCode" 
+              inputmode="numeric"
+              maxlength="6"
+              required
+              data-i18n-placeholder="phPinCode"
+              placeholder="e.g., 421301"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-charcoal placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-mvita/30 focus:border-mvita transition"
+            />
+            <p data-i18n="helpPinCode" class="text-xs text-slate-500 mt-1">6-digit pin code determines hospital network & zone pricing.</p>
+            <p data-i18n="errPinCode" class="error-msg hidden text-xs text-red-600 mt-1">Please enter a valid 6-digit Indian Pin Code.</p>
+          </div>
+
+          <!-- Mobile / WhatsApp Number -->
+          <div>
+            <label for="mobileNumber" class="block text-sm font-semibold text-charcoal mb-1.5">
+              <span data-i18n="labelMobile">Mobile / WhatsApp Number</span> <span class="text-red-500">*</span>
+            </label>
+            <div class="relative flex">
+              <span class="inline-flex items-center px-3.5 rounded-l-xl border border-r-0 border-slate-300 bg-slate-50 text-slate-600 text-sm font-medium">+91</span>
+              <input 
+                type="tel" 
+                id="mobileNumber" 
+                name="mobileNumber" 
+                inputmode="numeric"
+                maxlength="10"
+                required
+                placeholder="9876543210"
+                class="w-full px-4 py-2.5 rounded-r-xl border border-slate-300 text-charcoal placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-mvita/30 focus:border-mvita transition"
+              />
+            </div>
+            <p data-i18n="errMobile" class="error-msg hidden text-xs text-red-600 mt-1">Please enter a valid 10-digit mobile number.</p>
+          </div>
+
+          <!-- Email Address -->
+          <div>
+            <label for="emailAddress" class="block text-sm font-semibold text-charcoal mb-1.5">
+              <span data-i18n="labelEmail">Email Address</span> <span class="text-red-500">*</span>
+            </label>
+            <input 
+              type="email" 
+              id="emailAddress" 
+              name="emailAddress" 
+              required
+              data-i18n-placeholder="phEmail"
+              placeholder="e.g., rajesh.sharma@example.com"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-charcoal placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-mvita/30 focus:border-mvita transition"
+            />
+            <p data-i18n="errEmail" class="error-msg hidden text-xs text-red-600 mt-1">Please enter a valid email address.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SECTION 2: MEMBERS TO COVER (DYNAMIC REPEATER)                    -->
+      <!-- ================================================================= -->
+      <div class="bg-white rounded-2xl border border-mvita-border shadow-card overflow-hidden">
+        <div class="bg-mvita-light/70 border-b border-mvita-border px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-mvita text-white font-bold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-charcoal"><span data-i18n="sec2Title">Members to Cover</span> <span class="text-red-500">*</span></h2>
+              <p data-i18n="sec2Subtitle" class="text-xs text-slate-500">Add full names and birth dates of all individuals to be insured</p>
+            </div>
+          </div>
+          <span id="memberCountBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-mvita text-white">
+            1 Member
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-4">
+          <!-- Dynamic Members List Container -->
+          <div id="membersContainer" class="space-y-4">
+            <!-- Member cards will be injected here via JavaScript -->
+          </div>
+
+          <!-- Add Another Member Button -->
+          <div class="pt-2">
+            <button 
+              type="button" 
+              id="addMemberBtn"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-mvita bg-mvita-light hover:bg-mvita hover:text-white border border-mvita-border transition-all duration-200"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span data-i18n="addMemberBtn">+ Add Another Family Member</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SECTION 3: PLAN PREFERENCES & BUDGET                              -->
+      <!-- ================================================================= -->
+      <div class="bg-white rounded-2xl border border-mvita-border shadow-card overflow-hidden">
+        <div class="bg-mvita-light/70 border-b border-mvita-border px-5 sm:px-7 py-4 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-mvita text-white font-bold text-sm flex items-center justify-center shrink-0">3</span>
+          <div>
+            <h2 data-i18n="sec3Title" class="text-base sm:text-lg font-bold text-charcoal">Plan Preferences & Budget</h2>
+            <p data-i18n="sec3Subtitle" class="text-xs text-slate-500">Help us match coverage options to your expectations and budget</p>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-6">
+          
+          <!-- Plan Type Selection -->
+          <div>
+            <label data-i18n="labelPlanStructure" class="block text-sm font-semibold text-charcoal mb-2.5">Preferred Policy Structure</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="planType" value="Family Floater" checked class="peer sr-only" />
+                <div class="p-3.5 rounded-xl border border-slate-200 peer-checked:border-mvita peer-checked:bg-mvita-light/60 peer-checked:ring-2 peer-checked:ring-mvita/20 transition h-full">
+                  <div data-i18n="planFloaterTitle" class="font-semibold text-sm text-charcoal">Family Floater</div>
+                  <div data-i18n="planFloaterDesc" class="text-xs text-slate-500 mt-0.5">Single shared sum insured for the whole family</div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="planType" value="Individual Plans" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl border border-slate-200 peer-checked:border-mvita peer-checked:bg-mvita-light/60 peer-checked:ring-2 peer-checked:ring-mvita/20 transition h-full">
+                  <div data-i18n="planIndivTitle" class="font-semibold text-sm text-charcoal">Individual Plans</div>
+                  <div data-i18n="planIndivDesc" class="text-xs text-slate-500 mt-0.5">Separate dedicated cover for each member</div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="planType" value="Not Sure / Need Advisor Recommendation" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl border border-slate-200 peer-checked:border-mvita peer-checked:bg-mvita-light/60 peer-checked:ring-2 peer-checked:ring-mvita/20 transition h-full">
+                  <div data-i18n="planAdviceTitle" class="font-semibold text-sm text-charcoal">Need Expert Advice</div>
+                  <div data-i18n="planAdviceDesc" class="text-xs text-slate-500 mt-0.5">Suggest what works best for my family</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Sum Insured & Budget Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Preferred Sum Insured -->
+            <div>
+              <label for="sumInsured" data-i18n="labelSumInsured" class="block text-sm font-semibold text-charcoal mb-1.5">
+                Target Sum Insured (Coverage Amount)
+              </label>
+              <select 
+                id="sumInsured" 
+                name="sumInsured"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-mvita/30 focus:border-mvita transition"
+              >
+                <option value="Not Sure / Suggest Best" data-i18n="siOptNotSure">Not Sure / Suggest Best Options</option>
+                <option value="₹5 Lakh" data-i18n="siOpt5L">₹5 Lakh</option>
+                <option value="₹10 Lakh" selected data-i18n="siOpt10L">₹10 Lakh (Popular)</option>
+                <option value="₹15 Lakh" data-i18n="siOpt15L">₹15 Lakh</option>
+                <option value="₹20 Lakh - ₹25 Lakh" data-i18n="siOpt20L">₹20 Lakh – ₹25 Lakh</option>
+                <option value="₹50 Lakh+" data-i18n="siOpt50L">₹50 Lakh+</option>
+              </select>
+            </div>
+
+            <!-- Annual Budget (Optional - Requested by user) -->
+            <div>
+              <label for="annualBudget" class="block text-sm font-semibold text-charcoal mb-1.5">
+                <span data-i18n="labelBudget">Annual Premium Budget</span> <span data-i18n="optionalTag" class="text-slate-400 font-normal">(Optional)</span>
+              </label>
+              <div class="relative flex">
+                <span class="inline-flex items-center px-3.5 rounded-l-xl border border-r-0 border-slate-300 bg-slate-50 text-slate-600 text-sm font-semibold">₹</span>
+                <input 
+                  type="text" 
+                  id="annualBudget" 
+                  name="annualBudget" 
+                  data-i18n-placeholder="phBudget"
+                  placeholder="e.g., 18,000 - 25,000 per year"
+                  class="w-full px-4 py-2.5 rounded-r-xl border border-slate-300 text-charcoal placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-mvita/30 focus:border-mvita transition"
+                />
+              </div>
+              <p data-i18n="helpBudget" class="text-xs text-slate-500 mt-1">Leave blank if you have no specific budget constraint.</p>
+            </div>
+          </div>
+
+          <!-- Specific Coverage Features -->
+          <div>
+            <label class="block text-sm font-semibold text-charcoal mb-2">
+              <span data-i18n="labelPriorities">Specific Coverage Priorities</span> <span data-i18n="selectAllTag" class="text-slate-400 font-normal">(Select all that apply)</span>
+            </label>
+            <div class="flex flex-wrap gap-2.5">
+              <label class="cursor-pointer">
+                <input type="checkbox" name="coveragePriorities" value="Restoration / No-Claim Bonus" class="peer sr-only" />
+                <span data-i18n="prioRestoration" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-slate-50 text-slate-700 peer-checked:bg-mvita peer-checked:text-white peer-checked:border-mvita transition">
+                  Restoration & No-Claim Bonus
+                </span>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="checkbox" name="coveragePriorities" value="Maternity & Newborn Cover" class="peer sr-only" />
+                <span data-i18n="prioMaternity" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-slate-50 text-slate-700 peer-checked:bg-mvita peer-checked:text-white peer-checked:border-mvita transition">
+                  Maternity & Newborn Cover
+                </span>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="checkbox" name="coveragePriorities" value="Senior Citizen Care" class="peer sr-only" />
+                <span data-i18n="prioSenior" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-slate-50 text-slate-700 peer-checked:bg-mvita peer-checked:text-white peer-checked:border-mvita transition">
+                  Senior Citizen Care
+                </span>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="checkbox" name="coveragePriorities" value="OPD & Pharmacy Cover" class="peer sr-only" />
+                <span data-i18n="prioOpd" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-slate-50 text-slate-700 peer-checked:bg-mvita peer-checked:text-white peer-checked:border-mvita transition">
+                  OPD & Pharmacy Cover
+                </span>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="checkbox" name="coveragePriorities" value="Daycare & Consumables Cover" class="peer sr-only" />
+                <span data-i18n="prioDaycare" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-slate-50 text-slate-700 peer-checked:bg-mvita peer-checked:text-white peer-checked:border-mvita transition">
+                  Daycare & Consumables Cover
+                </span>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="checkbox" name="coveragePriorities" value="Critical Illness Rider" class="peer sr-only" />
+                <span data-i18n="prioCritical" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-slate-50 text-slate-700 peer-checked:bg-mvita peer-checked:text-white peer-checked:border-mvita transition">
+                  Critical Illness Rider
+                </span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SECTION 4: MEDICAL & EXISTING POLICY HISTORY (MANDATORY)          -->
+      <!-- ================================================================= -->
+      <div class="bg-white rounded-2xl border border-mvita-border shadow-card overflow-hidden">
+        <div class="bg-mvita-light/70 border-b border-mvita-border px-5 sm:px-7 py-4 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-mvita text-white font-bold text-sm flex items-center justify-center shrink-0">4</span>
+          <div>
+            <h2 data-i18n="sec4Title" class="text-base sm:text-lg font-bold text-charcoal">Medical & Existing Policy History</h2>
+            <p data-i18n="sec4Subtitle" class="text-xs text-slate-500">Accurate disclosure ensures smooth claim settlement & right waiting-period advice</p>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-7 divide-y divide-slate-200 space-y-6">
+
+          <!-- 4A. ANY EXISTING ILLNESS (MANDATORY) -->
+          <div class="pt-1">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <label class="text-sm sm:text-base font-semibold text-charcoal">
+                  <span data-i18n="qIllness">1. Does any member have an existing illness or chronic condition?</span> <span class="text-red-500">*</span>
+                </label>
+                <p data-i18n="qIllnessSub" class="text-xs text-slate-500 mt-0.5">e.g., Diabetes, Hypertension (BP), Thyroid, Asthma, Heart condition, etc.</p>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <label class="cursor-pointer">
+                  <input type="radio" name="hasExistingIllness" value="No" checked class="peer sr-only" onchange="togglePanel('illnessDetailsPanel', false)" />
+                  <span data-i18n="optNo" class="inline-block px-5 py-2 rounded-xl text-sm font-semibold border border-slate-300 text-slate-700 peer-checked:bg-mvita peer-checked:text-white peer-checked:border-mvita transition">No</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="hasExistingIllness" value="Yes" class="peer sr-only" onchange="togglePanel('illnessDetailsPanel', true)" />
+                  <span data-i18n="optYes" class="inline-block px-5 py-2 rounded-xl text-sm font-semibold border border-slate-300 text-slate-700 peer-checked:bg-mvita peer-checked:text-white peer-checked:border-mvita transition">Yes</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Conditional Panel for Existing Illness -->
+            <div id="illnessDetailsPanel" class="hidden conditional-panel mt-4 p-4 sm:p-5 rounded-xl bg-mvita-lighter border border-mvita-border space-y-4">
+              <div>
+                <span data-i18n="quickSelectLabel" class="block text-xs font-semibold uppercase tracking-wider text-mvita mb-2">Quick-Select Common Conditions (Optional)</span>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-i18n="chipDiabetes" onclick="appendCondition('Diabetes')" class="px-3 py-1 rounded-lg text-xs font-medium bg-white border border-mvita-border text-charcoal hover:bg-mvita hover:text-white transition">+ Diabetes</button>
+                  <button type="button" data-i18n="chipBp" onclick="appendCondition('Hypertension (High BP)')" class="px-3 py-1 rounded-lg text-xs font-medium bg-white border border-mvita-border text-charcoal hover:bg-mvita hover:text-white transition">+ Hypertension (BP)</button>
+                  <button type="button" data-i18n="chipThyroid" onclick="appendCondition('Thyroid Disorder')" class="px-3 py-1 rounded-lg text-xs font-medium bg-white border border-mvita-border text-charcoal hover:bg-mvita hover:text-white transition">+ Thyroid</button>
+                  <button type="button" data-i18n="chipAsthma" onclick="appendCondition('Asthma / Respiratory')" class="px-3 py-1 rounded-lg text-xs font-medium bg-white border border-mvita-border text-charcoal hover:bg-mvita hover:text-white transition">+ Asthma</button>
+                  <button type="button" data-i18n="chipHeart" onclick="appendCondition('Cardiac / Heart Condition')" class="px-3 py-1 rounded-lg text-xs font-medium bg-white border border-mvita-border text-charcoal hover:bg-mvita hover:text-white transition">+ Heart Condition</button>
+                  <button type="button" data-i18n="chipCholesterol" onclick="appendCondition('Cholesterol')" class="px-3 py-1 rounded-lg text-xs font-medium bg-white border border-mvita-border text-charcoal hover:bg-mvita hover:text-white transition">+ Cholesterol</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="illnessDetails" class="block text-sm font-semibold text-charcoal mb-1.5">
+                  <span data-i18n="labelIllnessDetails">Please specify member name, illness/condition, and since when</span> <span class="text-red-500">*</span>
+                </label>
+                <textarea 
+                  id="illnessDetails" 
+                  name="illnessDetails" 
+                  rows="2"
+                  data-i18n-placeholder="phIllnessDetails"
+                  placeholder="e.g., Father (Mr. Suresh Sharma) - Type 2 Diabetes & Hypertension since 2019, controlled with oral medication."
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-charcoal placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-mvita/30 focus:border-mvita transition"
+                ></textarea>
+                <p data-i18n="errIllnessDetails" class="error-msg hidden text-xs text-red-600 mt-1">Please provide details of the existing illness.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4B. ANY EXISTING HEALTH INSURANCE POLICY (MANDATORY) -->
+          <div class="pt-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <label class="text-sm sm:text-base font-semibold text-charcoal">
+                  <span data-i18n="qPolicy">2. Do you or any member have an existing health insurance policy?</span> <span class="text-red-500">*</span>
+                </label>
+                <p data-i18n="qPolicySub" class="text-xs text-slate-500 mt-0.5">Includes personal/family retail policy or employer/corporate group cover</p>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <label class="cursor-pointer">
+                  <input type="radio" name="hasExistingPolicy" value="No" checked class="peer sr-only" onchange="togglePanel('policyDetailsPanel', false)" />
+                  <span data-i18n="optNo" class="inline-block px-5 py-2 rounded-xl text-sm font-semibold border border-slate-300 text-slate-700 peer-checked:bg-mvita peer-checked:text-white peer-checked:border-mvita transition">No</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="hasExistingPolicy" value="Yes" class="peer sr-only" onchange="togglePanel('policyDetailsPanel', true)" />
+                  <span data-i18n="optYes" class="inline-block px-5 py-2 rounded-xl text-sm font-semibold border border-slate-300 text-slate-700 peer-checked:bg-mvita peer-checked:text-white peer-checked:border-mvita transition">Yes</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Conditional Panel for Existing Health Policy -->
+            <div id="policyDetailsPanel" class="hidden conditional-panel mt-4 p-4 sm:p-5 rounded-xl bg-mvita-lighter border border-mvita-border grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="existingInsurer" class="block text-sm font-semibold text-charcoal mb-1.5">
+                  <span data-i18n="labelExistingInsurer">Current Insurance Company</span> <span class="text-red-500">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="existingInsurer" 
+                  name="existingInsurer"
+                  data-i18n-placeholder="phExistingInsurer"
+                  placeholder="e.g., Star Health, HDFC ERGO, Corporate Cover"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-charcoal placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-mvita/30 focus:border-mvita transition"
+                />
+                <p data-i18n="errExistingInsurer" class="error-msg hidden text-xs text-red-600 mt-1">Please enter the current insurer name.</p>
+              </div>
+
+              <div>
+                <label for="existingSumInsured" data-i18n="labelExistingSumInsured" class="block text-sm font-semibold text-charcoal mb-1.5">
+                  Current Sum Insured & Renewal Date
+                </label>
+                <input 
+                  type="text" 
+                  id="existingSumInsured" 
+                  name="existingSumInsured"
+                  data-i18n-placeholder="phExistingSumInsured"
+                  placeholder="e.g., ₹5 Lakh, Renews on 15 Mar 2027"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-charcoal placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-mvita/30 focus:border-mvita transition"
+                />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="policyGoal" data-i18n="labelPolicyGoal" class="block text-sm font-semibold text-charcoal mb-1.5">
+                  What are you looking to do with this existing policy?
+                </label>
+                <select 
+                  id="policyGoal" 
+                  name="policyGoal"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-charcoal focus:outline-none focus:ring-2 focus:ring-mvita/30 focus:border-mvita transition"
+                >
+                  <option value="Port / Switch to a Better Plan (Carry forward waiting periods)" data-i18n="goalOptPort">Port / Switch to a Better Plan (Carry forward waiting periods)</option>
+                  <option value="Add a Super Top-Up / Additional Cover" data-i18n="goalOptTopup">Add a Super Top-Up / Additional Cover</option>
+                  <option value="Buying Separate Retail Cover alongside Corporate Policy" data-i18n="goalOptRetail">Buying Separate Retail Cover alongside Corporate Policy</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4C. PAST HOSPITALIZATION (MANDATORY) -->
+          <div class="pt-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <label class="text-sm sm:text-base font-semibold text-charcoal">
+                  <span data-i18n="qHosp">3. Has any member had a past hospitalization or surgery?</span> <span class="text-red-500">*</span>
+                </label>
+                <p data-i18n="qHospSub" class="text-xs text-slate-500 mt-0.5">Any inpatient admission, surgery, or major medical claim in the last 5 years</p>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <label class="cursor-pointer">
+                  <input type="radio" name="hasPastHospitalization" value="No" checked class="peer sr-only" onchange="togglePanel('hospitalizationDetailsPanel', false)" />
+                  <span data-i18n="optNo" class="inline-block px-5 py-2 rounded-xl text-sm font-semibold border border-slate-300 text-slate-700 peer-checked:bg-mvita peer-checked:text-white peer-checked:border-mvita transition">No</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="hasPastHospitalization" value="Yes" class="peer sr-only" onchange="togglePanel('hospitalizationDetailsPanel', true)" />
+                  <span data-i18n="optYes" class="inline-block px-5 py-2 rounded-xl text-sm font-semibold border border-slate-300 text-slate-700 peer-checked:bg-mvita peer-checked:text-white peer-checked:border-mvita transition">Yes</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Conditional Panel for Past Hospitalization -->
+            <div id="hospitalizationDetailsPanel" class="hidden conditional-panel mt-4 p-4 sm:p-5 rounded-xl bg-mvita-lighter border border-mvita-border space-y-3">
+              <div>
+                <label for="hospitalizationDetails" class="block text-sm font-semibold text-charcoal mb-1.5">
+                  <span data-i18n="labelHospDetails">Please provide member name, reason/procedure, approximate year, and claim status</span> <span class="text-red-500">*</span>
+                </label>
+                <textarea 
+                  id="hospitalizationDetails" 
+                  name="hospitalizationDetails" 
+                  rows="2"
+                  data-i18n-placeholder="phHospDetails"
+                  placeholder="e.g., Self - Dengue hospitalization in Oct 2023 (3 days), fully recovered. / Spouse - Gallbladder surgery in 2022."
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-charcoal placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-mvita/30 focus:border-mvita transition"
+                ></textarea>
+                <p data-i18n="errHospDetails" class="error-msg hidden text-xs text-red-600 mt-1">Please share brief details of the past hospitalization.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SECTION 5: ADDITIONAL NOTES & SUBMIT                              -->
+      <!-- ================================================================= -->
+      <div class="bg-white rounded-2xl border border-mvita-border shadow-card overflow-hidden">
+        <div class="p-5 sm:p-7 space-y-5">
+          <div>
+            <label for="additionalNotes" class="block text-sm font-semibold text-charcoal mb-1.5">
+              <span data-i18n="labelNotes">Additional Questions or Specific Requirements</span> <span data-i18n="optionalTag" class="text-slate-400 font-normal">(Optional)</span>
+            </label>
+            <textarea 
+              id="additionalNotes" 
+              name="additionalNotes" 
+              rows="2"
+              data-i18n-placeholder="phNotes"
+              placeholder="Any specific insurer preference, preferred hospital in your area, or questions for our advisor..."
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-charcoal placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-mvita/30 focus:border-mvita transition"
+            ></textarea>
+          </div>
+
+          <!-- Consent Checkbox -->
+          <div class="pt-1">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input 
+                type="checkbox" 
+                id="consentCheckbox" 
+                checked
+                required
+                class="mt-1 w-4 h-4 rounded text-mvita border-slate-300 focus:ring-mvita"
+              />
+              <span class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <span data-i18n-html="consentText">I authorize <strong class="text-charcoal font-semibold">M - Vita Services</strong> to contact me via Phone, WhatsApp, or Email with customized health insurance quotations and policy comparisons based on the information provided above.</span> <span class="text-red-500">*</span>
+              </span>
+            </label>
+            <p id="consentError" data-i18n="errConsent" class="hidden text-xs text-red-600 mt-1 ml-7">Please confirm consent so we can send your quotation.</p>
+          </div>
+
+          <!-- Submit Button Row -->
+          <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
+            <div class="flex items-center gap-2 text-xs text-slate-500">
+              <svg class="w-4 h-4 text-mvita-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <span data-i18n="privacyNote">Your personal & health details remain strictly confidential.</span>
+            </div>
+
+            <button 
+              type="submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-mvita hover:bg-mvita-dark active:bg-mvita-darker text-white font-semibold text-base shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
+            >
+              <span data-i18n="submitBtn">Generate Quote Request</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-mvita-border mt-auto py-8 px-4 sm:px-6 no-print">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <div class="font-logo font-extrabold text-xl text-mvita">M - Vita Services</div>
+        <p data-i18n="footerTagline" class="text-xs text-slate-500 mt-1">Trusted Health Insurance & Financial Protection Advisory</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-5 text-sm">
+        <a 
+          href="https://www.m-vitaservices.in/" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="font-semibold text-mvita hover:text-mvita-dark underline underline-offset-4 transition"
+        >
+          www.m-vitaservices.in
+        </a>
+        <span class="text-slate-300">|</span>
+        <span class="text-xs text-slate-500">&copy; <span id="currentYear"></span> M - Vita Services. <span data-i18n="footerRights">All rights reserved.</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- QUOTE SUMMARY MODAL (DISPLAYED ON VALID SUBMISSION)                   -->
+  <!-- ===================================================================== -->
+  <div id="summaryModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div id="summaryModalContent" class="bg-white w-full max-w-2xl rounded-2xl border border-mvita-border shadow-2xl overflow-hidden my-8 max-h-[90vh] flex flex-col">
+      
+      <!-- Modal Header -->
+      <div class="bg-mvita text-white px-6 py-5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div>
+            <h3 data-i18n="modalTitle" class="text-lg sm:text-xl font-bold">Quote Request Summary Ready</h3>
+            <p data-i18n="modalSubtitle" class="text-xs text-sky-100">M - Vita Services • Health Insurance Quotation Dossier</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeSummaryModal()" class="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition no-print" aria-label="Close summary">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Live Email Delivery Status Banner -->
+      <div id="emailDeliveryBanner" class="px-6 py-3 bg-mvita-light border-b border-mvita-border flex items-center gap-3 text-xs sm:text-sm shrink-0 no-print">
+        <span id="emailStatusIcon" class="shrink-0 flex items-center justify-center">
+          <svg class="w-4 h-4 text-mvita animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+        </span>
+        <div id="emailStatusText" class="text-charcoal font-medium">
+          Sending your quote request directly to <strong>shriram@m-vitaservices.in</strong>...
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div id="summaryBody" class="p-6 overflow-y-auto space-y-5 text-sm text-charcoal">
+        <!-- Populated dynamically on form submission -->
+      </div>
+
+      <!-- Copy Notification Toast inside Modal -->
+      <div id="copyToast" data-i18n="copyToastText" class="hidden mx-6 mb-2 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold text-center">
+        Summary copied to clipboard! You can paste and send it via WhatsApp or Email to M - Vita Services.
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0 no-print">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a 
+            id="mailtoFallbackBtn"
+            href="mailto:shriram@m-vitaservices.in"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-mvita hover:bg-mvita-dark text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span data-i18n="openEmailBtn">Open in Email App</span>
+          </a>
+
+          <button 
+            type="button" 
+            onclick="copySummaryToClipboard()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-charcoal border border-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            <span data-i18n="copySummaryBtn">Copy Summary</span>
+          </button>
+
+          <button 
+            type="button" 
+            onclick="window.print()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-charcoal border border-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span data-i18n="printPdfBtn">Print / Save PDF</span>
+          </button>
+        </div>
+
+        <a 
+          href="https://www.m-vitaservices.in/" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="text-xs sm:text-sm font-semibold text-mvita hover:underline"
+        >
+          <span data-i18n="visitWebsiteLink">Visit M - Vita Services</span> &rarr;
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC (BILINGUAL ENGLISH & MARATHI + FORM WORKFLOW)        -->
+  <!-- ===================================================================== -->
+  <script>
+    // Set current year in footer
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Active language state ('en' or 'mr')
+    let currentLang = 'en';
+
+    // Comprehensive Bilingual Dictionary (English & Marathi)
+    const I18N = {
+      en: {
+        pageTitle: 'Health Insurance Quotation Request | M - Vita Services',
+        backToMainWebsite: 'Back to Main Website',
+        heroBadge: 'Personalized Health Coverage Advisory',
+        heroTitle: 'Request Your Health Insurance Quotation',
+        heroSubtitle: 'Share a few essential details about the members you wish to insure, medical background, and budget. Our team at <strong class="font-semibold text-white">M - Vita Services</strong> will curate tailored plan options for you.',
+        validationTitle: 'Please review highlighted fields',
+        validationSubtitle: 'Some mandatory details are missing or invalid. Please check the fields marked in red below.',
+
+        // Section 1
+        sec1Title: 'Primary Contact & Residential Location',
+        sec1Subtitle: 'Used for zone-based premium calculation and sending your quotation',
+        labelApplicantName: 'Primary Applicant Full Name',
+        phApplicantName: 'e.g., Rajesh Sharma',
+        errApplicantName: "Please enter the primary applicant's full name.",
+        labelPinCode: 'Residential Address Pin Code',
+        phPinCode: 'e.g., 421301',
+        helpPinCode: '6-digit pin code determines hospital network & zone pricing.',
+        errPinCode: 'Please enter a valid 6-digit Indian Pin Code.',
+        labelMobile: 'Mobile / WhatsApp Number',
+        errMobile: 'Please enter a valid 10-digit mobile number.',
+        labelEmail: 'Email Address',
+        phEmail: 'e.g., rajesh.sharma@example.com',
+        errEmail: 'Please enter a valid email address.',
+
+        // Section 2
+        sec2Title: 'Members to Cover',
+        sec2Subtitle: 'Add full names and birth dates of all individuals to be insured',
+        addMemberBtn: '+ Add Another Family Member',
+        memberSingular: 'Member',
+        memberPlural: 'Members',
+        memberCardPrefix: 'Member #',
+        removeBtn: 'Remove',
+        memberNameLabel: 'Full Name',
+        memberNamePh: "Member's full name",
+        memberNameErr: 'Name is required.',
+        memberRelLabel: 'Relationship',
+        memberDobLabel: 'Date of Birth',
+        memberDobErr: 'Valid birth date is required.',
+        agePrefix: 'Age: ',
+        ageNewborn: 'Newborn',
+        ageMonths: 'mo',
+        ageYearSingular: 'yr',
+        ageYearsPlural: 'yrs',
+        relationships: {
+          'Self': 'Self',
+          'Spouse': 'Spouse',
+          'Son': 'Son',
+          'Daughter': 'Daughter',
+          'Father': 'Father',
+          'Mother': 'Mother',
+          'Father-in-law': 'Father-in-law',
+          'Mother-in-law': 'Mother-in-law',
+          'Other': 'Other'
+        },
+
+        // Section 3
+        sec3Title: 'Plan Preferences & Budget',
+        sec3Subtitle: 'Help us match coverage options to your expectations and budget',
+        labelPlanStructure: 'Preferred Policy Structure',
+        planFloaterTitle: 'Family Floater',
+        planFloaterDesc: 'Single shared sum insured for the whole family',
+        planIndivTitle: 'Individual Plans',
+        planIndivDesc: 'Separate dedicated cover for each member',
+        planAdviceTitle: 'Need Expert Advice',
+        planAdviceDesc: 'Suggest what works best for my family',
+        labelSumInsured: 'Target Sum Insured (Coverage Amount)',
+        siOptNotSure: 'Not Sure / Suggest Best Options',
+        siOpt5L: '₹5 Lakh',
+        siOpt10L: '₹10 Lakh (Popular)',
+        siOpt15L: '₹15 Lakh',
+        siOpt20L: '₹20 Lakh – ₹25 Lakh',
+        siOpt50L: '₹50 Lakh+',
+        labelBudget: 'Annual Premium Budget',
+        optionalTag: '(Optional)',
+        phBudget: 'e.g., 18,000 - 25,000 per year',
+        helpBudget: 'Leave blank if you have no specific budget constraint.',
+        labelPriorities: 'Specific Coverage Priorities',
+        selectAllTag: '(Select all that apply)',
+        prioRestoration: 'Restoration & No-Claim Bonus',
+        prioMaternity: 'Maternity & Newborn Cover',
+        prioSenior: 'Senior Citizen Care',
+        prioOpd: 'OPD & Pharmacy Cover',
+        prioDaycare: 'Daycare & Consumables Cover',
+        prioCritical: 'Critical Illness Rider',
+
+        // Section 4
+        sec4Title: 'Medical & Existing Policy History',
+        sec4Subtitle: 'Accurate disclosure ensures smooth claim settlement & right waiting-period advice',
+        qIllness: '1. Does any member have an existing illness or chronic condition?',
+        qIllnessSub: 'e.g., Diabetes, Hypertension (BP), Thyroid, Asthma, Heart condition, etc.',
+        optNo: 'No',
+        optYes: 'Yes',
+        quickSelectLabel: 'Quick-Select Common Conditions (Optional)',
+        chipDiabetes: '+ Diabetes',
+        chipBp: '+ Hypertension (BP)',
+        chipThyroid: '+ Thyroid',
+        chipAsthma: '+ Asthma',
+        chipHeart: '+ Heart Condition',
+        chipCholesterol: '+ Cholesterol',
+        conditionValues: {
+          'Diabetes': 'Diabetes',
+          'Hypertension (High BP)': 'Hypertension (High BP)',
+          'Thyroid Disorder': 'Thyroid Disorder',
+          'Asthma / Respiratory': 'Asthma / Respiratory',
+          'Cardiac / Heart Condition': 'Cardiac / Heart Condition',
+          'Cholesterol': 'Cholesterol'
+        },
+        labelIllnessDetails: 'Please specify member name, illness/condition, and since when',
+        phIllnessDetails: 'e.g., Father (Mr. Suresh Sharma) - Type 2 Diabetes & Hypertension since 2019, controlled with oral medication.',
+        errIllnessDetails: 'Please provide details of the existing illness.',
+
+        qPolicy: '2. Do you or any member have an existing health insurance policy?',
+        qPolicySub: 'Includes personal/family retail policy or employer/corporate group cover',
+        labelExistingInsurer: 'Current Insurance Company',
+        phExistingInsurer: 'e.g., Star Health, HDFC ERGO, Corporate Cover',
+        errExistingInsurer: 'Please enter the current insurer name.',
+        labelExistingSumInsured: 'Current Sum Insured & Renewal Date',
+        phExistingSumInsured: 'e.g., ₹5 Lakh, Renews on 15 Mar 2027',
+        labelPolicyGoal: 'What are you looking to do with this existing policy?',
+        goalOptPort: 'Port / Switch to a Better Plan (Carry forward waiting periods)',
+        goalOptTopup: 'Add a Super Top-Up / Additional Cover',
+        goalOptRetail: 'Buying Separate Retail Cover alongside Corporate Policy',
+
+        qHosp: '3. Has any member had a past hospitalization or surgery?',
+        qHospSub: 'Any inpatient admission, surgery, or major medical claim in the last 5 years',
+        labelHospDetails: 'Please provide member name, reason/procedure, approximate year, and claim status',
+        phHospDetails: 'e.g., Self - Dengue hospitalization in Oct 2023 (3 days), fully recovered. / Spouse - Gallbladder surgery in 2022.',
+        errHospDetails: 'Please share brief details of the past hospitalization.',
+
+        // Section 5
+        labelNotes: 'Additional Questions or Specific Requirements',
+        phNotes: 'Any specific insurer preference, preferred hospital in your area, or questions for our advisor...',
+        consentText: 'I authorize <strong class="text-charcoal font-semibold">M - Vita Services</strong> to contact me via Phone, WhatsApp, or Email with customized health insurance quotations and policy comparisons based on the information provided above.',
+        errConsent: 'Please confirm consent so we can send your quotation.',
+        privacyNote: 'Your personal & health details remain strictly confidential.',
+        submitBtn: 'Generate Quote Request',
+
+        // Footer
+        footerTagline: 'Trusted Health Insurance & Financial Protection Advisory',
+        footerRights: 'All rights reserved.',
+
+        // Modal & Summary
+        modalTitle: 'Quote Request Summary Ready',
+        modalSubtitle: 'M - Vita Services • Health Insurance Quotation Dossier',
+        copyToastText: 'Summary copied to clipboard! You can paste and send it via WhatsApp or Email to M - Vita Services.',
+        openEmailBtn: 'Open in Email App',
+        copySummaryBtn: 'Copy Summary',
+        printPdfBtn: 'Print / Save PDF',
+        visitWebsiteLink: 'Visit M - Vita Services',
+
+        // Summary labels & Email status
+        emailSending: 'Sending your quote request directly to <strong>shriram@m-vitaservices.in</strong>...',
+        emailSuccess: 'Your quote request has been sent to <strong>shriram@m-vitaservices.in</strong>! Our advisor will reach out shortly.',
+        emailFallback1: 'Automated email requires one-time activation or is temporarily busy. Please click <strong>"Open in Email App"</strong> below to send directly to <strong>shriram@m-vitaservices.in</strong>.',
+        emailFallback2: 'Could not connect to the email relay from this browser. Please click <strong>"Open in Email App"</strong> below to send directly to <strong>shriram@m-vitaservices.in</strong>.',
+        sumApplicantSection: 'Applicant & Location',
+        sumName: 'Name:',
+        sumPin: 'Pin Code:',
+        sumMobile: 'Mobile:',
+        sumEmail: 'Email:',
+        sumMembersSection: 'Members to Insure',
+        sumThMember: 'Member Name',
+        sumThRelation: 'Relation',
+        sumThDob: 'DOB (Age)',
+        sumPlanSection: 'Plan Structure & Sum Insured',
+        sumBudgetSection: 'Annual Premium Budget',
+        sumBudgetFlexible: 'Flexible / No constraint',
+        sumPrioritiesSection: 'Coverage Priorities',
+        sumMedicalSection: 'Medical & Existing Policy Disclosures',
+        sumIllness: 'Existing Illness:',
+        sumPolicy: 'Existing Health Policy:',
+        sumInsurer: 'Insurer:',
+        sumGoal: 'Goal:',
+        sumHosp: 'Past Hospitalization:',
+        sumNotes: 'Additional Notes:',
+        planTypeMap: {
+          'Family Floater': 'Family Floater',
+          'Individual Plans': 'Individual Plans',
+          'Not Sure / Need Advisor Recommendation': 'Need Expert Advice'
+        },
+        sumInsuredMap: {
+          'Not Sure / Suggest Best': 'Not Sure / Suggest Best Options',
+          '₹5 Lakh': '₹5 Lakh',
+          '₹10 Lakh': '₹10 Lakh (Popular)',
+          '₹15 Lakh': '₹15 Lakh',
+          '₹20 Lakh - ₹25 Lakh': '₹20 Lakh – ₹25 Lakh',
+          '₹50 Lakh+': '₹50 Lakh+'
+        },
+        prioritiesMap: {
+          'Restoration / No-Claim Bonus': 'Restoration & No-Claim Bonus',
+          'Maternity & Newborn Cover': 'Maternity & Newborn Cover',
+          'Senior Citizen Care': 'Senior Citizen Care',
+          'OPD & Pharmacy Cover': 'OPD & Pharmacy Cover',
+          'Daycare & Consumables Cover': 'Daycare & Consumables Cover',
+          'Critical Illness Rider': 'Critical Illness Rider'
+        },
+        policyGoalMap: {
+          'Port / Switch to a Better Plan (Carry forward waiting periods)': 'Port / Switch to a Better Plan (Carry forward waiting periods)',
+          'Add a Super Top-Up / Additional Cover': 'Add a Super Top-Up / Additional Cover',
+          'Buying Separate Retail Cover alongside Corporate Policy': 'Buying Separate Retail Cover alongside Corporate Policy'
+        }
+      },
+
+      mr: {
+        pageTitle: 'आरोग्य विमा कोटेशन विनंती | M - Vita Services',
+        backToMainWebsite: 'मुख्य वेबसाइटवर जा',
+        heroBadge: 'वैयक्तिक आरोग्य विमा सल्लागार सेवा',
+        heroTitle: 'तुमच्या आरोग्य विमा कोटेशनची विनंती करा',
+        heroSubtitle: 'विमा उतरवायच्या सदस्यांची माहिती, वैद्यकीय पार्श्वभूमी आणि बजेट याबद्दल काही आवश्यक तपशील द्या. <strong class="font-semibold text-white">M - Vita Services</strong> ची टीम तुमच्यासाठी योग्य विमा योजनांचे पर्याय तयार करेल.',
+        validationTitle: 'कृपया हायलाइट केलेले रकाने तपासा',
+        validationSubtitle: 'काही अनिवार्य माहिती अपूर्ण किंवा चुकीची आहे. कृपया खाली लाल रंगात दर्शवलेले रकाने तपासा.',
+
+        // Section 1
+        sec1Title: 'प्राथमिक संपर्क आणि राहण्याचे ठिकाण',
+        sec1Subtitle: 'विभागाप्रमाणे प्रीमियम मोजण्यासाठी आणि कोटेशन पाठवण्यासाठी आवश्यक',
+        labelApplicantName: 'प्राथमिक अर्जदाराचे पूर्ण नाव',
+        phApplicantName: 'उदा. राजेश शर्मा',
+        errApplicantName: 'कृपया प्राथमिक अर्जदाराचे पूर्ण नाव प्रविष्ट करा.',
+        labelPinCode: 'निवासी पत्त्याचा पिन कोड',
+        phPinCode: 'उदा. ४२१३०१ (421301)',
+        helpPinCode: '६-अंकी पिन कोडवरून नेटवर्क रुग्णालये आणि झोन दर निश्चित होतात.',
+        errPinCode: 'कृपया वैध ६-अंकी भारतीय पिन कोड प्रविष्ट करा.',
+        labelMobile: 'मोबाईल / व्हॉट्सॲप क्रमांक',
+        errMobile: 'कृपया वैध १०-अंकी मोबाईल क्रमांक प्रविष्ट करा.',
+        labelEmail: 'ईमेल पत्ता',
+        phEmail: 'उदा. rajesh.sharma@example.com',
+        errEmail: 'कृपया वैध ईमेल पत्ता प्रविष्ट करा.',
+
+        // Section 2
+        sec2Title: 'विमा संरक्षण द्यायचे सदस्य',
+        sec2Subtitle: 'विमा उतरवायच्या सर्व सदस्यांची पूर्ण नावे आणि जन्मतारीख जोडा',
+        addMemberBtn: '+ आणखी कुटुंब सदस्य जोडा',
+        memberSingular: 'सदस्य',
+        memberPlural: 'सदस्य',
+        memberCardPrefix: 'सदस्य #',
+        removeBtn: 'काढून टाका',
+        memberNameLabel: 'पूर्ण नाव',
+        memberNamePh: 'सदस्याचे पूर्ण नाव',
+        memberNameErr: 'नाव आवश्यक आहे.',
+        memberRelLabel: 'नाते',
+        memberDobLabel: 'जन्मतारीख',
+        memberDobErr: 'वैध जन्मतारीख आवश्यक आहे.',
+        agePrefix: 'वय: ',
+        ageNewborn: 'नवजात',
+        ageMonths: 'महिने',
+        ageYearSingular: 'वर्ष',
+        ageYearsPlural: 'वर्षे',
+        relationships: {
+          'Self': 'स्वतः',
+          'Spouse': 'जोडीदार (पती/पत्नी)',
+          'Son': 'मुलगा',
+          'Daughter': 'मुलगी',
+          'Father': 'वडील',
+          'Mother': 'आई',
+          'Father-in-law': 'सासरे',
+          'Mother-in-law': 'सासू',
+          'Other': 'इतर'
+        },
+
+        // Section 3
+        sec3Title: 'पॉलिसी प्राधान्ये आणि बजेट',
+        sec3Subtitle: 'तुमच्या गरजा आणि बजेटनुसार सर्वोत्तम विमा योजना निवडण्यास मदत करा',
+        labelPlanStructure: 'पसंतीचा पॉलिसी प्रकार',
+        planFloaterTitle: 'फॅमिली फ्लोटर (Family Floater)',
+        planFloaterDesc: 'संपूर्ण कुटुंबासाठी एकच सामायिक विमा संरक्षण रक्कम',
+        planIndivTitle: 'स्वतंत्र पॉलिसी (Individual Plans)',
+        planIndivDesc: 'प्रत्येक सदस्यासाठी स्वतंत्र विमा संरक्षण',
+        planAdviceTitle: 'तज्ञांचा सल्ला हवा आहे',
+        planAdviceDesc: 'माझ्या कुटुंबासाठी काय योग्य राहील ते सुचवा',
+        labelSumInsured: 'अपेक्षित विमा संरक्षण रक्कम (Sum Insured)',
+        siOptNotSure: 'निश्चित नाही / सर्वोत्तम पर्याय सुचवा',
+        siOpt5L: '₹५ लाख (₹5 Lakh)',
+        siOpt10L: '₹१० लाख (लोकप्रिय)',
+        siOpt15L: '₹१५ लाख (₹15 Lakh)',
+        siOpt20L: '₹२० लाख – ₹२५ लाख',
+        siOpt50L: '₹५० लाख+',
+        labelBudget: 'वार्षिक प्रीमियम बजेट',
+        optionalTag: '(ऐच्छिक)',
+        phBudget: 'उदा. १८,००० - २५,००० प्रति वर्ष',
+        helpBudget: 'बजेटची विशिष्ट मर्यादा नसल्यास रिकामा सोडा.',
+        labelPriorities: 'विमा संरक्षणातील विशेष प्राधान्ये',
+        selectAllTag: '(लागू असलेले सर्व निवडा)',
+        prioRestoration: 'रिस्टोरेशन आणि नो-क्लेम बोनस',
+        prioMaternity: 'प्रसूती आणि नवजात बाळ संरक्षण',
+        prioSenior: 'ज्येष्ठ नागरिक विशेष संरक्षण',
+        prioOpd: 'OPD आणि औषध खर्च संरक्षण',
+        prioDaycare: 'डे-केअर आणि उपभोग्य वस्तू (Consumables)',
+        prioCritical: 'गंभीर आजार राइडर (Critical Illness)',
+
+        // Section 4
+        sec4Title: 'वैद्यकीय आणि विद्यमान पॉलिसी माहिती',
+        sec4Subtitle: 'अचूक माहिती दिल्यास क्लेम सेटलमेंट सुरळीत होते आणि योग्य सल्ला मिळतो',
+        qIllness: '१. कोणत्याही सदस्याला सध्या काही आजार किंवा दीर्घकालीन व्याधी आहे का?',
+        qIllnessSub: 'उदा. मधुमेह (Diabetes), उच्च रक्तदाब (BP), थायरॉईड, दमा, हृदयरोग इ.',
+        optNo: 'नाही',
+        optYes: 'होय',
+        quickSelectLabel: 'सामान्य आजार पटकन निवडा (ऐच्छिक)',
+        chipDiabetes: '+ मधुमेह (Diabetes)',
+        chipBp: '+ उच्च रक्तदाब (BP)',
+        chipThyroid: '+ थायरॉईड (Thyroid)',
+        chipAsthma: '+ दमा (Asthma)',
+        chipHeart: '+ हृदयरोग (Heart)',
+        chipCholesterol: '+ कोलेस्ट्रॉल (Cholesterol)',
+        conditionValues: {
+          'Diabetes': 'मधुमेह (Diabetes)',
+          'Hypertension (High BP)': 'उच्च रक्तदाब (High BP)',
+          'Thyroid Disorder': 'थायरॉईड (Thyroid)',
+          'Asthma / Respiratory': 'दमा / श्वसन विकार',
+          'Cardiac / Heart Condition': 'हृदयरोग',
+          'Cholesterol': 'कोलेस्ट्रॉल'
+        },
+        labelIllnessDetails: 'कृपया सदस्याचे नाव, आजार आणि कधीपासून आहे ते नमूद करा',
+        phIllnessDetails: 'उदा. वडील (श्री. सुरेश शर्मा) - २०१९ पासून मधुमेह आणि उच्च रक्तदाब, औषधांनी नियंत्रणात आहे.',
+        errIllnessDetails: 'कृपया विद्यमान आजाराचा तपशील द्या.',
+
+        qPolicy: '२. तुमच्याकडे किंवा कोणत्याही सदस्याकडे सध्या आरोग्य विमा पॉलिसी आहे का?',
+        qPolicySub: 'वैयक्तिक/कौटुंबिक पॉलिसी किंवा कंपनीकडून (Corporate) मिळालेले विमा संरक्षण समाविष्ट',
+        labelExistingInsurer: 'सध्याची विमा कंपनी',
+        phExistingInsurer: 'उदा. Star Health, HDFC ERGO, कंपनी पॉलिसी',
+        errExistingInsurer: 'कृपया सध्याच्या विमा कंपनीचे नाव प्रविष्ट करा.',
+        labelExistingSumInsured: 'सध्याची विमा रक्कम आणि नूतनीकरण तारीख',
+        phExistingSumInsured: 'उदा. ₹५ लाख, नूतनीकरण १५ मार्च २०२७',
+        labelPolicyGoal: 'तुम्ही या विद्यमान पॉलिसीसोबत काय करू इच्छिता?',
+        goalOptPort: 'चांगल्या योजनेत पोर्ट / बदल करा (प्रतीक्षा कालावधी पुढे न्या)',
+        goalOptTopup: 'सुपर टॉप-अप / अतिरिक्त विमा संरक्षण जोडा',
+        goalOptRetail: 'कंपनी पॉलिसीसोबत स्वतंत्र वैयक्तिक पॉलिसी घ्यायची आहे',
+
+        qHosp: '३. कोणत्याही सदस्याला यापूर्वी रुग्णालयात दाखल केले होते का किंवा शस्त्रक्रिया झाली आहे का?',
+        qHospSub: 'गेल्या ५ वर्षांतील कोणताही रुग्णालय प्रवेश, शस्त्रक्रिया किंवा मोठा वैद्यकीय क्लेम',
+        labelHospDetails: 'कृपया सदस्याचे नाव, कारण/शस्त्रक्रिया, अंदाजे वर्ष आणि क्लेमची स्थिती सांगा',
+        phHospDetails: 'उदा. स्वतः - ऑक्टोबर २०२३ मध्ये डेंग्यूमुळे रुग्णालयात दाखल (३ दिवस), पूर्ण बरे झाले.',
+        errHospDetails: 'कृपया मागील रुग्णालयात दाखल झाल्याचा थोडक्यात तपशील द्या.',
+
+        // Section 5
+        labelNotes: 'अतिरिक्त प्रश्न किंवा विशेष आवश्यकता',
+        phNotes: 'विशिष्ट विमा कंपनीची पसंती, तुमच्या परिसरातील पसंतीचे रुग्णालय किंवा सल्लागारासाठी प्रश्न...',
+        consentText: 'मी <strong class="text-charcoal font-semibold">M - Vita Services</strong> ला वरील माहितीच्या आधारे सानुकूलित आरोग्य विमा कोटेशन आणि पॉलिसी तुलना देण्यासाठी फोन, व्हॉट्सॲप किंवा ईमेलद्वारे संपर्क साधण्याची परवानगी देतो/देते.',
+        errConsent: 'कृपया कोटेशन पाठवण्यासाठी संमती द्या.',
+        privacyNote: 'तुमची वैयक्तिक आणि आरोग्यविषयक माहिती पूर्णपणे गोपनीय ठेवली जाते.',
+        submitBtn: 'कोटेशन विनंती तयार करा',
+
+        // Footer
+        footerTagline: 'विश्वासार्ह आरोग्य विमा आणि आर्थिक संरक्षण सल्लागार',
+        footerRights: 'सर्व हक्क राखीव.',
+
+        // Modal & Summary
+        modalTitle: 'कोटेशन विनंती सारांश तयार आहे',
+        modalSubtitle: 'M - Vita Services • आरोग्य विमा कोटेशन माहितीपत्रक',
+        copyToastText: 'सारांश क्लिपबोर्डवर कॉपी झाला आहे! तुम्ही तो व्हॉट्सॲप किंवा ईमेलद्वारे M - Vita Services ला पाठवू शकता.',
+        openEmailBtn: 'ईमेल ॲपमध्ये उघडा',
+        copySummaryBtn: 'सारांश कॉपी करा',
+        printPdfBtn: 'प्रिंट / PDF सेव्ह करा',
+        visitWebsiteLink: 'M - Vita Services ला भेट द्या',
+
+        // Summary labels & Email status
+        emailSending: 'तुमची कोटेशन विनंती थेट <strong>shriram@m-vitaservices.in</strong> वर पाठवली जात आहे...',
+        emailSuccess: 'तुमची कोटेशन विनंती <strong>shriram@m-vitaservices.in</strong> वर यशस्वीरित्या पाठवली गेली आहे! आमचे सल्लागार लवकरच संपर्क साधतील.',
+        emailFallback1: 'स्वयंचलित ईमेल सेवेला एकदाच सक्रिय करणे आवश्यक आहे किंवा ती तात्पुरती व्यस्त आहे. थेट <strong>shriram@m-vitaservices.in</strong> वर पाठवण्यासाठी खालील <strong>"ईमेल ॲपमध्ये उघडा"</strong> बटणावर क्लिक करा.',
+        emailFallback2: 'या ब्राउझरवरून ईमेल सर्व्हरशी संपर्क होऊ शकला नाही. थेट <strong>shriram@m-vitaservices.in</strong> वर पाठवण्यासाठी खालील <strong>"ईमेल ॲपमध्ये उघडा"</strong> बटणावर क्लिक करा.',
+        sumApplicantSection: 'अर्जदार आणि ठिकाण',
+        sumName: 'नाव:',
+        sumPin: 'पिन कोड:',
+        sumMobile: 'मोबाईल:',
+        sumEmail: 'ईमेल:',
+        sumMembersSection: 'विमा संरक्षण द्यायचे सदस्य',
+        sumThMember: 'सदस्याचे नाव',
+        sumThRelation: 'नाते',
+        sumThDob: 'जन्मतारीख (वय)',
+        sumPlanSection: 'पॉलिसी प्रकार आणि विमा रक्कम',
+        sumBudgetSection: 'वार्षिक प्रीमियम बजेट',
+        sumBudgetFlexible: 'लवचिक / कोणतीही मर्यादा नाही',
+        sumPrioritiesSection: 'विमा संरक्षणातील प्राधान्ये',
+        sumMedicalSection: 'वैद्यकीय आणि विद्यमान पॉलिसी माहिती',
+        sumIllness: 'विद्यमान आजार:',
+        sumPolicy: 'विद्यमान आरोग्य पॉलिसी:',
+        sumInsurer: 'विमा कंपनी:',
+        sumGoal: 'उद्देश:',
+        sumHosp: 'मागील रुग्णालय प्रवेश:',
+        sumNotes: 'अतिरिक्त टिप्पण्या:',
+        planTypeMap: {
+          'Family Floater': 'फॅमिली फ्लोटर (Family Floater)',
+          'Individual Plans': 'स्वतंत्र पॉलिसी (Individual Plans)',
+          'Not Sure / Need Advisor Recommendation': 'तज्ञांचा सल्ला हवा आहे'
+        },
+        sumInsuredMap: {
+          'Not Sure / Suggest Best': 'निश्चित नाही / सर्वोत्तम पर्याय सुचवा',
+          '₹5 Lakh': '₹५ लाख',
+          '₹10 Lakh': '₹१० लाख (लोकप्रिय)',
+          '₹15 Lakh': '₹१५ लाख',
+          '₹20 Lakh - ₹25 Lakh': '₹२० लाख – ₹२५ लाख',
+          '₹50 Lakh+': '₹५० लाख+'
+        },
+        prioritiesMap: {
+          'Restoration / No-Claim Bonus': 'रिस्टोरेशन आणि नो-क्लेम बोनस',
+          'Maternity & Newborn Cover': 'प्रसूती आणि नवजात बाळ संरक्षण',
+          'Senior Citizen Care': 'ज्येष्ठ नागरिक विशेष संरक्षण',
+          'OPD & Pharmacy Cover': 'OPD आणि औषध खर्च संरक्षण',
+          'Daycare & Consumables Cover': 'डे-केअर आणि उपभोग्य वस्तू',
+          'Critical Illness Rider': 'गंभीर आजार राइडर'
+        },
+        policyGoalMap: {
+          'Port / Switch to a Better Plan (Carry forward waiting periods)': 'चांगल्या योजनेत पोर्ट / बदल करा (प्रतीक्षा कालावधी पुढे न्या)',
+          'Add a Super Top-Up / Additional Cover': 'सुपर टॉप-अप / अतिरिक्त विमा संरक्षण जोडा',
+          'Buying Separate Retail Cover alongside Corporate Policy': 'कंपनी पॉलिसीसोबत स्वतंत्र वैयक्तिक पॉलिसी घ्यायची आहे'
+        }
+      }
+    };
+
+    // State counter for unique member IDs
+    let memberIndexCounter = 0;
+    let latestPlainTextSummary = '';
+    let latestQuotePayload = null;
+    let latestEmailStatusState = null;
+
+    // Today's date string in YYYY-MM-DD format for max attribute on DOB
+    const todayISO = new Date().toISOString().split('T')[0];
+
+    /**
+     * Switches the active UI language ('en' or 'mr') without losing any entered form inputs
+     */
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      const t = I18N[lang];
+
+      // Update html lang attribute & page title
+      document.documentElement.lang = lang;
+      document.title = t.pageTitle;
+
+      // Update segmented tab styles
+      const btnEn = document.getElementById('langBtnEn');
+      const btnMr = document.getElementById('langBtnMr');
+      if (lang === 'en') {
+        btnEn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-mvita text-white shadow-xs cursor-pointer';
+        btnEn.setAttribute('aria-selected', 'true');
+        btnMr.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-mvita cursor-pointer';
+        btnMr.setAttribute('aria-selected', 'false');
+      } else {
+        btnMr.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-mvita text-white shadow-xs cursor-pointer';
+        btnMr.setAttribute('aria-selected', 'true');
+        btnEn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-mvita cursor-pointer';
+        btnEn.setAttribute('aria-selected', 'false');
+      }
+
+      // Translate static text nodes
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) {
+          el.textContent = t[key];
+        }
+      });
+
+      // Translate static HTML nodes
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (t[key] !== undefined) {
+          el.innerHTML = t[key];
+        }
+      });
+
+      // Translate placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (t[key] !== undefined) {
+          el.placeholder = t[key];
+        }
+      });
+
+      // Update existing dynamic member rows while preserving user-entered values
+      document.querySelectorAll('.member-card').forEach(card => {
+        const removeSpan = card.querySelector('.remove-member-text');
+        if (removeSpan) removeSpan.textContent = t.removeBtn;
+
+        const nameLabel = card.querySelector('.member-name-label');
+        if (nameLabel) nameLabel.textContent = t.memberNameLabel;
+
+        const nameInput = card.querySelector('.member-name-input');
+        if (nameInput) nameInput.placeholder = t.memberNamePh;
+
+        const nameErr = card.querySelector('.member-name-err');
+        if (nameErr) nameErr.textContent = t.memberNameErr;
+
+        const relLabel = card.querySelector('.member-rel-label');
+        if (relLabel) relLabel.textContent = t.memberRelLabel;
+
+        const relSelect = card.querySelector('.member-rel-input');
+        if (relSelect) {
+          Array.from(relSelect.options).forEach(opt => {
+            if (t.relationships[opt.value]) {
+              opt.textContent = t.relationships[opt.value];
+            }
+          });
+        }
+
+        const dobLabel = card.querySelector('.member-dob-label');
+        if (dobLabel) dobLabel.textContent = t.memberDobLabel;
+
+        const dobErr = card.querySelector('.member-dob-err');
+        if (dobErr) dobErr.textContent = t.memberDobErr;
+
+        // Refresh live age badge text if DOB is already filled
+        const dobInput = card.querySelector('.member-dob-input');
+        const ageBadge = card.querySelector('.age-badge');
+        if (dobInput && ageBadge && dobInput.value) {
+          const ageLabel = calculateAgeLabel(dobInput.value);
+          if (ageLabel) {
+            ageBadge.textContent = `${t.agePrefix}${ageLabel}`;
+          }
+        }
+      });
+
+      refreshMemberUI();
+
+      // Re-render modal summary & status banner if modal is currently open
+      const modal = document.getElementById('summaryModal');
+      if (latestQuotePayload && !modal.classList.contains('hidden')) {
+        renderQuoteSummary(latestQuotePayload);
+        if (latestEmailStatusState) {
+          applyEmailStatusBanner(latestEmailStatusState);
+        }
+      }
+    }
+
+    /**
+     * Calculates exact age in years (or months if under 1 year) in the active language
+     */
+    function calculateAgeLabel(dobString) {
+      if (!dobString) return '';
+      const dob = new Date(dobString);
+      const today = new Date();
+      if (isNaN(dob.getTime()) || dob > today) return '';
+
+      const t = I18N[currentLang];
+      let years = today.getFullYear() - dob.getFullYear();
+      const monthDiff = today.getMonth() - dob.getMonth();
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+        years--;
+      }
+
+      if (years === 0) {
+        let months = (today.getFullYear() - dob.getFullYear()) * 12 + (today.getMonth() - dob.getMonth());
+        if (today.getDate() < dob.getDate()) months--;
+        return months <= 0 ? t.ageNewborn : `${months} ${t.ageMonths}`;
+      }
+      return `${years} ${years === 1 ? t.ageYearSingular : t.ageYearsPlural}`;
+    }
+
+    /**
+     * Updates the member count badge and re-labels member numbers cleanly
+     */
+    function refreshMemberUI() {
+      const t = I18N[currentLang];
+      const cards = document.querySelectorAll('.member-card');
+      const count = cards.length;
+      const badge = document.getElementById('memberCountBadge');
+      badge.textContent = count === 1 ? `1 ${t.memberSingular}` : `${count} ${t.memberPlural}`;
+
+      cards.forEach((card, idx) => {
+        const titleEl = card.querySelector('.member-card-title');
+        if (titleEl) {
+          titleEl.textContent = `${t.memberCardPrefix}${idx + 1}`;
+        }
+        const removeBtn = card.querySelector('.remove-member-btn');
+        if (removeBtn) {
+          // Hide remove button if only 1 member remains
+          removeBtn.classList.toggle('hidden', count === 1);
+        }
+      });
+    }
+
+    /**
+     * Creates and appends a new family member row/card in the currently active language
+     */
+    function addMemberRow(defaultRelationship = 'Self', isFirst = false) {
+      memberIndexCounter++;
+      const id = memberIndexCounter;
+      const container = document.getElementById('membersContainer');
+      const t = I18N[currentLang];
+
+      const card = document.createElement('div');
+      card.className = 'member-card p-4 sm:p-5 rounded-xl bg-slate-50/80 border border-slate-200 transition-all';
+      card.dataset.memberId = id;
+
+      const relationships = [
+        'Self', 'Spouse', 'Son', 'Daughter', 'Father', 'Mother', 'Father-in-law', 'Mother-in-law', 'Other'
+      ];
+      const optionsHTML = relationships.map(rel => 
+        `<option value="${rel}" ${rel === defaultRelationship ? 'selected' : ''}>${t.relationships[rel]}</option>`
+      ).join('');
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <span class="member-card-title text-xs font-bold uppercase tracking-wider text-mvita">${t.memberCardPrefix}1</span>
+          <button 
+            type="button" 
+            class="remove-member-btn ${isFirst ? 'hidden' : ''} inline-flex items-center gap-1 text-xs font-semibold text-red-600 hover:text-red-700 hover:bg-red-50 px-2.5 py-1 rounded-lg transition cursor-pointer"
+            onclick="removeMemberRow(this)"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            <span class="remove-member-text">${t.removeBtn}</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+          <!-- Full Name -->
+          <div class="sm:col-span-5">
+            <label class="block text-xs font-semibold text-charcoal mb-1">
+              <span class="member-name-label">${t.memberNameLabel}</span> <span class="text-red-500">*</span>
+            </label>
+            <input 
+              type="text" 
+              name="memberName_${id}" 
+              required
+              placeholder="${t.memberNamePh}"
+              class="member-name-input w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-charcoal placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-mvita/30 focus:border-mvita transition"
+            />
+            <p class="error-msg member-name-err hidden text-xs text-red-600 mt-1">${t.memberNameErr}</p>
+          </div>
+
+          <!-- Relationship -->
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-semibold text-charcoal mb-1">
+              <span class="member-rel-label">${t.memberRelLabel}</span> <span class="text-red-500">*</span>
+            </label>
+            <select 
+              name="memberRel_${id}"
+              class="member-rel-input w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-mvita/30 focus:border-mvita transition"
+            >
+              ${optionsHTML}
+            </select>
+          </div>
+
+          <!-- Date of Birth + Live Age Badge -->
+          <div class="sm:col-span-4">
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-semibold text-charcoal">
+                <span class="member-dob-label">${t.memberDobLabel}</span> <span class="text-red-500">*</span>
+              </label>
+              <span class="age-badge hidden px-2 py-0.5 rounded-md bg-mvita-light text-mvita font-bold text-[11px]"></span>
+            </div>
+            <input 
+              type="date" 
+              name="memberDob_${id}" 
+              max="${todayISO}"
+              required
+              class="member-dob-input w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-mvita/30 focus:border-mvita transition"
+            />
+            <p class="error-msg member-dob-err hidden text-xs text-red-600 mt-1">${t.memberDobErr}</p>
+          </div>
+        </div>
+      `;
+
+      // Attach live age calculation listener
+      const dobInput = card.querySelector('.member-dob-input');
+      const ageBadge = card.querySelector('.age-badge');
+      dobInput.addEventListener('change', () => {
+        const ageLabel = calculateAgeLabel(dobInput.value);
+        if (ageLabel) {
+          ageBadge.textContent = `${I18N[currentLang].agePrefix}${ageLabel}`;
+          ageBadge.classList.remove('hidden');
+        } else {
+          ageBadge.classList.add('hidden');
+        }
+      });
+
+      container.appendChild(card);
+      refreshMemberUI();
+    }
+
+    /**
+     * Removes a member card when clicked
+     */
+    function removeMemberRow(buttonEl) {
+      const card = buttonEl.closest('.member-card');
+      if (card && document.querySelectorAll('.member-card').length > 1) {
+        card.remove();
+        refreshMemberUI();
+      }
+    }
+
+    // Initialize first member row on page load
+    addMemberRow('Self', true);
+
+    // Sync Primary Applicant Name into Member #1 if Member #1 is 'Self' and still empty
+    const applicantNameInput = document.getElementById('applicantName');
+    applicantNameInput.addEventListener('blur', () => {
+      const firstCard = document.querySelector('.member-card');
+      if (firstCard) {
+        const rel = firstCard.querySelector('.member-rel-input').value;
+        const nameInput = firstCard.querySelector('.member-name-input');
+        if (rel === 'Self' && !nameInput.value.trim() && applicantNameInput.value.trim()) {
+          nameInput.value = applicantNameInput.value.trim();
+        }
+      }
+    });
+
+    // Add member button handler
+    document.getElementById('addMemberBtn').addEventListener('click', () => {
+      const currentCount = document.querySelectorAll('.member-card').length;
+      const suggestedRel = currentCount === 1 ? 'Spouse' : currentCount === 2 ? 'Son' : 'Daughter';
+      addMemberRow(suggestedRel, false);
+    });
+
+    /**
+     * Toggles conditional panels for Medical & Existing Policy questions
+     */
+    function togglePanel(panelId, show) {
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+      if (show) {
+        panel.classList.remove('hidden');
+      } else {
+        panel.classList.add('hidden');
+        // Clear any error highlights inside hidden panel
+        panel.querySelectorAll('.error-msg').forEach(el => el.classList.add('hidden'));
+        panel.querySelectorAll('input, textarea').forEach(el => el.classList.remove('border-red-500'));
+      }
+    }
+
+    /**
+     * Helper to append quick-select condition chips into illnessDetails textarea in active language
+     */
+    function appendCondition(conditionKey) {
+      const textarea = document.getElementById('illnessDetails');
+      const localizedCondition = I18N[currentLang].conditionValues[conditionKey] || conditionKey;
+      const currentVal = textarea.value.trim();
+      if (!currentVal) {
+        textarea.value = `${localizedCondition} - `;
+      } else if (!currentVal.toLowerCase().includes(localizedCondition.toLowerCase())) {
+        textarea.value = `${currentVal}; ${localizedCondition} - `;
+      }
+      textarea.focus();
+    }
+
+    /**
+     * Helper to mark an input field valid or invalid
+     */
+    function setFieldValidity(inputEl, isValid, customMsg = null) {
+      const wrapper = inputEl.closest('div').parentElement.classList.contains('relative')
+        ? inputEl.closest('div').parentElement
+        : inputEl.closest('div');
+      const errorEl = wrapper.querySelector('.error-msg');
+
+      if (!isValid) {
+        inputEl.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+        inputEl.classList.remove('border-slate-300');
+        if (errorEl) {
+          if (customMsg) errorEl.textContent = customMsg;
+          errorEl.classList.remove('hidden');
+        }
+      } else {
+        inputEl.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+        inputEl.classList.add('border-slate-300');
+        if (errorEl) errorEl.classList.add('hidden');
+      }
+    }
+
+    /**
+     * Formats YYYY-MM-DD into DD MMM YYYY for display
+     */
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return '-';
+      const d = new Date(isoDate);
+      if (isNaN(d.getTime())) return isoDate;
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    /**
+     * Form Validation & Summary Generation
+     */
+    document.getElementById('quoteForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      let isFormValid = true;
+      let firstInvalidEl = null;
+
+      function markInvalid(el, msg = null) {
+        isFormValid = false;
+        setFieldValidity(el, false, msg);
+        if (!firstInvalidEl) firstInvalidEl = el;
+      }
+
+      // 1. Validate Primary Contact & Pin Code
+      const nameEl = document.getElementById('applicantName');
+      if (!nameEl.value.trim()) {
+        markInvalid(nameEl);
+      } else {
+        setFieldValidity(nameEl, true);
+      }
+
+      const pinEl = document.getElementById('pinCode');
+      const pinValid = /^[1-9][0-9]{5}$/.test(pinEl.value.trim());
+      if (!pinValid) {
+        markInvalid(pinEl);
+      } else {
+        setFieldValidity(pinEl, true);
+      }
+
+      const mobileEl = document.getElementById('mobileNumber');
+      const mobileValid = /^[6-9][0-9]{9}$/.test(mobileEl.value.trim());
+      if (!mobileValid) {
+        markInvalid(mobileEl);
+      } else {
+        setFieldValidity(mobileEl, true);
+      }
+
+      const emailEl = document.getElementById('emailAddress');
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim());
+      if (!emailValid) {
+        markInvalid(emailEl);
+      } else {
+        setFieldValidity(emailEl, true);
+      }
+
+      // 2. Validate Members to Cover
+      const membersData = [];
+      document.querySelectorAll('.member-card').forEach(card => {
+        const mName = card.querySelector('.member-name-input');
+        const mRel = card.querySelector('.member-rel-input');
+        const mDob = card.querySelector('.member-dob-input');
+
+        if (!mName.value.trim()) {
+          markInvalid(mName);
+        } else {
+          setFieldValidity(mName, true);
+        }
+
+        const dobVal = mDob.value;
+        const dobValid = Boolean(dobVal) && new Date(dobVal) <= new Date();
+        if (!dobValid) {
+          markInvalid(mDob);
+        } else {
+          setFieldValidity(mDob, true);
+        }
+
+        membersData.push({
+          name: mName.value.trim(),
+          relationship: mRel.value,
+          dob: dobVal,
+          age: calculateAgeLabel(dobVal)
+        });
+      });
+
+      // 3. Validate Conditional Medical & Existing Policy Fields
+      const hasIllness = document.querySelector('input[name="hasExistingIllness"]:checked').value;
+      const illnessDetailsEl = document.getElementById('illnessDetails');
+      if (hasIllness === 'Yes' && !illnessDetailsEl.value.trim()) {
+        markInvalid(illnessDetailsEl);
+      } else {
+        setFieldValidity(illnessDetailsEl, true);
+      }
+
+      const hasPolicy = document.querySelector('input[name="hasExistingPolicy"]:checked').value;
+      const existingInsurerEl = document.getElementById('existingInsurer');
+      if (hasPolicy === 'Yes' && !existingInsurerEl.value.trim()) {
+        markInvalid(existingInsurerEl);
+      } else {
+        setFieldValidity(existingInsurerEl, true);
+      }
+
+      const hasHosp = document.querySelector('input[name="hasPastHospitalization"]:checked').value;
+      const hospDetailsEl = document.getElementById('hospitalizationDetails');
+      if (hasHosp === 'Yes' && !hospDetailsEl.value.trim()) {
+        markInvalid(hospDetailsEl);
+      } else {
+        setFieldValidity(hospDetailsEl, true);
+      }
+
+      // 4. Validate Consent
+      const consentEl = document.getElementById('consentCheckbox');
+      const consentErrorEl = document.getElementById('consentError');
+      if (!consentEl.checked) {
+        isFormValid = false;
+        consentErrorEl.classList.remove('hidden');
+        if (!firstInvalidEl) firstInvalidEl = consentEl;
+      } else {
+        consentErrorEl.classList.add('hidden');
+      }
+
+      // Show or hide global validation banner
+      const alertBanner = document.getElementById('validationAlert');
+      if (!isFormValid) {
+        alertBanner.classList.remove('hidden');
+        alertBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (firstInvalidEl) firstInvalidEl.focus({ preventScroll: true });
+        return;
+      } else {
+        alertBanner.classList.add('hidden');
+      }
+
+      // Gather remaining values
+      const planType = document.querySelector('input[name="planType"]:checked').value;
+      const sumInsured = document.getElementById('sumInsured').value;
+      const annualBudget = document.getElementById('annualBudget').value.trim() || 'No specific budget constraint';
+      const priorities = Array.from(document.querySelectorAll('input[name="coveragePriorities"]:checked')).map(cb => cb.value);
+      const existingSumInsured = document.getElementById('existingSumInsured').value.trim();
+      const policyGoal = document.getElementById('policyGoal').value;
+      const additionalNotes = document.getElementById('additionalNotes').value.trim();
+
+      const quotePayload = {
+        applicantName: nameEl.value.trim(),
+        pinCode: pinEl.value.trim(),
+        mobile: `+91 ${mobileEl.value.trim()}`,
+        email: emailEl.value.trim(),
+        members: membersData,
+        planType,
+        sumInsured,
+        annualBudget,
+        priorities,
+        hasIllness,
+        illnessDetails: illnessDetailsEl.value.trim(),
+        hasPolicy,
+        existingInsurer: existingInsurerEl.value.trim(),
+        existingSumInsured,
+        policyGoal,
+        hasHosp,
+        hospDetails: hospDetailsEl.value.trim(),
+        additionalNotes
+      };
+
+      // Build HTML Summary & Plain-Text Summary for Email/WhatsApp sharing
+      latestQuotePayload = quotePayload;
+      renderQuoteSummary(quotePayload);
+
+      // Automatically send the quote request to shriram@m-vitaservices.in via FormSubmit AJAX
+      sendQuoteEmail(quotePayload);
+    });
+
+    /**
+     * Applies the localized email status banner state ('sending' | 'success' | 'fallback1' | 'fallback2')
+     */
+    function applyEmailStatusBanner(stateKey) {
+      latestEmailStatusState = stateKey;
+      const t = I18N[currentLang];
+      const banner = document.getElementById('emailDeliveryBanner');
+      const iconEl = document.getElementById('emailStatusIcon');
+      const textEl = document.getElementById('emailStatusText');
+
+      banner.className = 'px-6 py-3 border-b flex items-center gap-3 text-xs sm:text-sm shrink-0 no-print';
+
+      if (stateKey === 'sending') {
+        banner.classList.add('bg-mvita-light', 'border-mvita-border', 'text-charcoal');
+        iconEl.innerHTML = `
+          <svg class="w-4 h-4 text-mvita animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+        `;
+        textEl.innerHTML = t.emailSending;
+      } else if (stateKey === 'success') {
+        banner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+        iconEl.innerHTML = `
+          <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        `;
+        textEl.innerHTML = t.emailSuccess;
+      } else {
+        banner.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+        iconEl.innerHTML = `
+          <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        `;
+        textEl.innerHTML = stateKey === 'fallback2' ? t.emailFallback2 : t.emailFallback1;
+      }
+    }
+
+    /**
+     * Sends structured quote data to shriram@m-vitaservices.in using FormSubmit's AJAX endpoint
+     */
+    async function sendQuoteEmail(data) {
+      applyEmailStatusBanner('sending');
+
+      const formattedMembers = data.members
+        .map((m, i) => `${i + 1}. ${m.name} (${m.relationship}) — DOB: ${formatDisplayDate(m.dob)} [${calculateAgeLabel(m.dob)}]`)
+        .join(' | ');
+
+      const payload = {
+        _subject: `Health Insurance Quote Request - ${data.applicantName} (Pin: ${data.pinCode})`,
+        _replyto: data.email,
+        _template: 'table',
+        'Form Language': currentLang === 'mr' ? 'Marathi (मराठी)' : 'English',
+        'Applicant Name': data.applicantName,
+        'Mobile / WhatsApp': data.mobile,
+        'Email Address': data.email,
+        'Residential Pin Code': data.pinCode,
+        'Total Members': String(data.members.length),
+        'Members Details': formattedMembers,
+        'Preferred Plan Structure': data.planType,
+        'Target Sum Insured': data.sumInsured,
+        'Annual Budget': data.annualBudget === 'No specific budget constraint' ? 'Flexible / No constraint' : `₹ ${data.annualBudget}`,
+        'Coverage Priorities': data.priorities.length ? data.priorities.join(', ') : 'None selected',
+        'Existing Illness': data.hasIllness === 'Yes' ? `Yes — ${data.illnessDetails}` : 'No',
+        'Existing Health Policy': data.hasPolicy === 'Yes'
+          ? `Yes — ${data.existingInsurer} (${data.existingSumInsured || 'N/A'}) | Goal: ${data.policyGoal}`
+          : 'No',
+        'Past Hospitalization': data.hasHosp === 'Yes' ? `Yes — ${data.hospDetails}` : 'No',
+        'Additional Notes': data.additionalNotes || 'None'
+      };
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/shriram@m-vitaservices.in', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (response.ok && (result.success === 'true' || result.success === true)) {
+          applyEmailStatusBanner('success');
+        } else {
+          applyEmailStatusBanner('fallback1');
+        }
+      } catch (error) {
+        console.error('FormSubmit AJAX error:', error);
+        applyEmailStatusBanner('fallback2');
+      }
+    }
+
+    /**
+     * Renders the structured summary inside the confirmation modal in the active language
+     */
+    function renderQuoteSummary(data) {
+      const t = I18N[currentLang];
+
+      const membersRowsHTML = data.members.map((m, idx) => {
+        const relLabel = t.relationships[m.relationship] || m.relationship;
+        const ageLabel = calculateAgeLabel(m.dob);
+        return `
+          <tr class="border-b border-slate-100 last:border-0">
+            <td class="py-2 pr-3 font-medium text-charcoal">${idx + 1}. ${escapeHTML(m.name)}</td>
+            <td class="py-2 px-3 text-slate-600">${escapeHTML(relLabel)}</td>
+            <td class="py-2 pl-3 text-right text-slate-700">${formatDisplayDate(m.dob)} <span class="text-xs font-semibold text-mvita">(${escapeHTML(ageLabel)})</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      const localizedPlanType = t.planTypeMap[data.planType] || data.planType;
+      const localizedSumInsured = t.sumInsuredMap[data.sumInsured] || data.sumInsured;
+      const localizedPriorities = data.priorities.map(p => t.prioritiesMap[p] || p);
+      const localizedGoal = t.policyGoalMap[data.policyGoal] || data.policyGoal;
+      const yesNoLabel = (val) => val === 'Yes' ? t.optYes : t.optNo;
+
+      const summaryBody = document.getElementById('summaryBody');
+      summaryBody.innerHTML = `
+        <div class="p-4 rounded-xl bg-mvita-lighter border border-mvita-border">
+          <div class="text-xs font-bold uppercase tracking-wider text-mvita mb-2">${t.sumApplicantSection}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+            <div><span class="text-slate-500">${t.sumName}</span> <strong>${escapeHTML(data.applicantName)}</strong></div>
+            <div><span class="text-slate-500">${t.sumPin}</span> <strong>${escapeHTML(data.pinCode)}</strong></div>
+            <div><span class="text-slate-500">${t.sumMobile}</span> <strong>${escapeHTML(data.mobile)}</strong></div>
+            <div><span class="text-slate-500">${t.sumEmail}</span> <strong>${escapeHTML(data.email)}</strong></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-mvita mb-2">${t.sumMembersSection} (${data.members.length})</div>
+          <div class="rounded-xl border border-slate-200 overflow-hidden px-3.5 py-1">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 text-xs">
+                  <th class="py-2 pr-3 font-semibold">${t.sumThMember}</th>
+                  <th class="py-2 px-3 font-semibold">${t.sumThRelation}</th>
+                  <th class="py-2 pl-3 text-right font-semibold">${t.sumThDob}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${membersRowsHTML}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl border border-slate-200">
+            <div class="text-xs text-slate-500">${t.sumPlanSection}</div>
+            <div class="font-semibold text-charcoal mt-0.5">${escapeHTML(localizedPlanType)} • ${escapeHTML(localizedSumInsured)}</div>
+          </div>
+          <div class="p-3.5 rounded-xl border border-slate-200">
+            <div class="text-xs text-slate-500">${t.sumBudgetSection}</div>
+            <div class="font-semibold text-charcoal mt-0.5">${data.annualBudget === 'No specific budget constraint' ? t.sumBudgetFlexible : '₹ ' + escapeHTML(data.annualBudget)}</div>
+          </div>
+        </div>
+
+        ${localizedPriorities.length > 0 ? `
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-mvita mb-1.5">${t.sumPrioritiesSection}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${localizedPriorities.map(p => `<span class="px-2.5 py-1 rounded-lg bg-mvita-light text-mvita text-xs font-semibold">${escapeHTML(p)}</span>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="space-y-2.5 pt-1 border-t border-slate-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-mvita">${t.sumMedicalSection}</div>
+          
+          <div class="text-xs sm:text-sm">
+            <span class="font-semibold text-charcoal">${t.sumIllness}</span> 
+            <span class="${data.hasIllness === 'Yes' ? 'text-amber-700 font-semibold' : 'text-slate-600'}">${yesNoLabel(data.hasIllness)}</span>
+            ${data.hasIllness === 'Yes' ? `<p class="mt-1 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-charcoal">${escapeHTML(data.illnessDetails)}</p>` : ''}
+          </div>
+
+          <div class="text-xs sm:text-sm">
+            <span class="font-semibold text-charcoal">${t.sumPolicy}</span> 
+            <span class="text-slate-700 font-medium">${yesNoLabel(data.hasPolicy)}</span>
+            ${data.hasPolicy === 'Yes' ? `
+              <div class="mt-1 p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-charcoal space-y-0.5">
+                <div><strong>${t.sumInsurer}</strong> ${escapeHTML(data.existingInsurer)} ${data.existingSumInsured ? `(${escapeHTML(data.existingSumInsured)})` : ''}</div>
+                <div><strong>${t.sumGoal}</strong> ${escapeHTML(localizedGoal)}</div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="text-xs sm:text-sm">
+            <span class="font-semibold text-charcoal">${t.sumHosp}</span> 
+            <span class="${data.hasHosp === 'Yes' ? 'text-amber-700 font-semibold' : 'text-slate-600'}">${yesNoLabel(data.hasHosp)}</span>
+            ${data.hasHosp === 'Yes' ? `<p class="mt-1 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-charcoal">${escapeHTML(data.hospDetails)}</p>` : ''}
+          </div>
+
+          ${data.additionalNotes ? `
+            <div class="text-xs sm:text-sm pt-1">
+              <span class="font-semibold text-charcoal">${t.sumNotes}</span>
+              <p class="mt-1 p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-charcoal">${escapeHTML(data.additionalNotes)}</p>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      // Construct clean plain-text version in the active language for WhatsApp / Email sharing
+      const memberLines = data.members.map((m, i) => {
+        const relLabel = t.relationships[m.relationship] || m.relationship;
+        const ageLabel = calculateAgeLabel(m.dob);
+        return `  ${i + 1}. ${m.name} (${relLabel}) - DOB: ${formatDisplayDate(m.dob)} [${ageLabel}]`;
+      }).join('\n');
+
+      latestPlainTextSummary = [
+        currentLang === 'mr' ? `*आरोग्य विमा कोटेशन विनंती - M - VITA SERVICES*` : `*HEALTH INSURANCE QUOTE REQUEST - M - VITA SERVICES*`,
+        `--------------------------------------------------`,
+        `*${t.sumName}* ${data.applicantName}`,
+        `*${t.sumMobile}* ${data.mobile}`,
+        `*${t.sumEmail}* ${data.email}`,
+        `*${t.sumPin}* ${data.pinCode}`,
+        ``,
+        `*${t.sumMembersSection} (${data.members.length}):*`,
+        memberLines,
+        ``,
+        `*${t.labelPlanStructure}:* ${localizedPlanType}`,
+        `*${t.labelSumInsured}:* ${localizedSumInsured}`,
+        `*${t.sumBudgetSection}:* ${data.annualBudget === 'No specific budget constraint' ? t.sumBudgetFlexible : '₹' + data.annualBudget}`,
+        localizedPriorities.length ? `*${t.sumPrioritiesSection}:* ${localizedPriorities.join(', ')}` : null,
+        ``,
+        `*${t.sumIllness}* ${yesNoLabel(data.hasIllness)}${data.hasIllness === 'Yes' ? ' — ' + data.illnessDetails : ''}`,
+        `*${t.sumPolicy}* ${yesNoLabel(data.hasPolicy)}${data.hasPolicy === 'Yes' ? ` — ${data.existingInsurer} (${data.existingSumInsured || 'N/A'}) | ${t.sumGoal} ${localizedGoal}` : ''}`,
+        `*${t.sumHosp}* ${yesNoLabel(data.hasHosp)}${data.hasHosp === 'Yes' ? ' — ' + data.hospDetails : ''}`,
+        data.additionalNotes ? `*${t.sumNotes}* ${data.additionalNotes}` : null,
+        `--------------------------------------------------`,
+        `Website: https://www.m-vitaservices.in/`
+      ].filter(Boolean).join('\n');
+
+      // Update the direct mailto fallback link with pre-filled subject and body
+      const mailtoSubject = encodeURIComponent(`Health Insurance Quote Request - ${data.applicantName} (Pin: ${data.pinCode})`);
+      const mailtoBody = encodeURIComponent(latestPlainTextSummary.replace(/\*/g, ''));
+      document.getElementById('mailtoFallbackBtn').href = `mailto:shriram@m-vitaservices.in?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+      // Show Modal
+      document.getElementById('copyToast').classList.add('hidden');
+      document.getElementById('summaryModal').classList.remove('hidden');
+    }
+
+    /**
+     * Closes the Quote Summary Modal
+     */
+    function closeSummaryModal() {
+      document.getElementById('summaryModal').classList.add('hidden');
+    }
+
+    /**
+     * Copies formatted summary text using execCommand fallback for seamless iframe compatibility
+     */
+    function copySummaryToClipboard() {
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = latestPlainTextSummary;
+      tempTextArea.style.position = 'fixed';
+      tempTextArea.style.left = '-9999px';
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('copyToast');
+        toast.classList.remove('hidden');
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(tempTextArea);
+    }
+
+    /**
+     * Basic HTML escaping helper
+     */
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
